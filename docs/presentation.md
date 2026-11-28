@@ -58,6 +58,15 @@ The navbar uses a naturally wrapping VSheet; VAppBar/VToolbar impose height/layo
 
 Vuetify owns floating labels, feedback spacing, button variants and control appearance. Its global stylesheet establishes native-content defaults. UiContent adds insets, not a prose theme or a global heading reset. Adapter reduced-motion patches affect its own loading buttons only.
 
+### Avatars
+
+`UiAvatar` supplies `avatar.v1`. An explicit `px` or `em` size sets both
+dimensions. Otherwise the avatar follows the scoped control-size strategy.
+The adapter uses `VAvatar` and its theme's surface-variant color. The neutral
+diameter is 3.25 times the fallback font size (52px with 16px text). Other
+steps add or subtract 8px or 16px. The adapter supplies the image and fallback
+in the native content slot.
+
 ### Layout separators
 
 `UiLayout.vue` supplies `layout.separator.v1` for `UiSeparator`. It paints a
