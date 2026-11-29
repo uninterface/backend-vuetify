@@ -2206,6 +2206,14 @@ body,
   align-items: center;
   justify-content: center;
 }
+/* Match the native VIcon scale inside an icon-only VBtn. */
+.vuetify-button.v-btn--icon
+  > .v-btn__content
+  > .vuetify-button-icon
+  [data-icon]:not([data-ui-icon-sized]) {
+  width: 1.5em;
+  height: 1.5em;
+}
 .vuetify-button:has(.vuetify-button-icon [data-ui-icon-sized]) {
   min-block-size: min-content;
 }

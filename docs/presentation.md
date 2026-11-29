@@ -122,6 +122,11 @@ The backend integrates shared light/dark/system setup using `class` on the docum
 
 Filled, outline, soft and text map to flat, outlined, tonal and text. Icon uses native icon mode with text treatment. The icon slot maps to prepend for labeled buttons and native icon content for icon presentation; native loader behavior is retained.
 
+In an icon-only button, an unsized `UiIcon` uses Vuetify's `1.5em` icon scale.
+At a 16px root font size, the icon box is 15px, 18px, 24px, 24px or 27px for
+control size requests from `-2` through `2`. Labeled buttons use `1em` for
+unsized `UiIcon` artwork.
+
 Explicitly sized artwork supplies a minimum content height. Icon-only actions also allow the native width to grow and keep the icon's space under the native loading overlay.
 
 All six variants support every declared color. The explicit variant prop takes precedence over an agreed uiButtonVariant regional preference. With neither specified, this adapter ordinarily uses filled; supported application-owned native configuration remains effective. Icon labels stay accessible and supply a native title hint; title display on focus/touch depends on the browser. Pass an explicit title when label content comes from an opaque component. These are support declarations; real-browser geometry and hint behavior need verification. See **UiButton** and **uiButtonVariant** in the core documentation.

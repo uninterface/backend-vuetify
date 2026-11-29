@@ -24,6 +24,10 @@ const openSuggestions = createBrowserFixture(
   build,
   new URL('./fixtures/suggestions.ts', import.meta.url),
 )
+const openButtonIcons = createBrowserFixture(
+  build,
+  new URL('./fixtures/button-icons.ts', import.meta.url),
+)
 
 type ProgressPage = Window & {
   Fixture: { mount: typeof mountProgress }
@@ -33,6 +37,42 @@ type SurfacesPage = Window & {
   Fixture: { mount: typeof mountSurfaces }
   fixture: Awaited<ReturnType<typeof mountSurfaces>>
 }
+
+test('icon-only actions use Vuetify icon sizing and honor explicit icon sizes', async ({
+  page,
+}) => {
+  await openButtonIcons(page)
+  for (const step of [-2, -1, 0, 1, 2]) {
+    const row = page.getByTestId(`size-${step}`)
+    const native = row.getByRole('button', { name: 'Native icon action' })
+    const button = row.getByRole('button', { name: 'Icon action', exact: true })
+    const nativeIcon = native.locator('.v-icon')
+    const icon = button.locator('[data-icon]')
+    const nativeBox = (await native.boundingBox())!
+    const nativeIconBox = (await nativeIcon.boundingBox())!
+    const box = (await button.boundingBox())!
+    expect([box.width, box.height]).toEqual([nativeBox.width, nativeBox.height])
+    await expect(icon).toHaveCSS('width', `${nativeIconBox.width}px`)
+    await expect(icon).toHaveCSS('height', `${nativeIconBox.height}px`)
+  }
+
+  const labeledIcon = page
+    .getByRole('button', { name: 'Labeled action' })
+    .locator('[data-icon]')
+  const labeledSize = await labeledIcon.evaluate(
+    (element) => getComputedStyle(element).fontSize,
+  )
+  await expect(labeledIcon).toHaveCSS('width', labeledSize)
+  await expect(labeledIcon).toHaveCSS('height', labeledSize)
+
+  for (const size of ['20px', '1.25em', '1.25rem']) {
+    const icon = page
+      .getByRole('button', { name: `Icon action sized ${size}` })
+      .locator('[data-icon]')
+    await expect(icon).toHaveCSS('width', '20px')
+    await expect(icon).toHaveCSS('height', '20px')
+  }
+})
 
 test('progress colors use the native semantic palette', async ({ page }) => {
   await openProgress(page)
