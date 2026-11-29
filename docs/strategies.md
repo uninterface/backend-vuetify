@@ -70,7 +70,7 @@ Density does not scale checkbox surfaces or hit targets, change typography or co
 
 UiSpacer in UiFlowLayout uses the effective Vuetify gap in the flow direction
 (`layout.flow-spacer.v1`). A browser observer keeps its compensation current
-when toolkit spacing changes. Input frames use `input.frame.sizing.v1`.
+when toolkit spacing changes. Input frames use `input.frame.sizing.v2`.
 
 UiStartEndLayout uses the selected gap both between groups on the same row
 and between rows when they wrap. With `layout.start-end.v1`, each group
