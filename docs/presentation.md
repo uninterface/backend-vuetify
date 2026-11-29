@@ -18,6 +18,16 @@ Shortcut hints use VListItemAction around noninteractive `kbd` content in the ap
 
 Verify matching label starts across ordinary/checkable/icon-bearing rows in a surface, stable alignment when checks toggle, and visible separation before shortcuts and submenu arrows. Verify nested groups, lazy submenus, LTR/RTL and narrow allocations while preserving native focus/dismissal. Popup surfaces may have different content-driven widths; native viewport collision handling may change placement. DOM checks establish markup/state; actual spacing and collision behavior require browser review.
 
+## Content insets
+
+Ordinary `UiContent` uses `1rem` and spacious uses `1.5rem`. Compact
+uses the reusable `--vuetify-space-sm` theme value, which defaults to `0.5rem`.
+
+`inset="compact"` requires `content.inset.compact.v1` and
+`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
+all sides in static and scrolling content. Keep custom values in ascending order from
+compact through ordinary to spacious. Allow room for visible control focus.
+
 ## Content wrapping in narrow regions
 
 UiContent allows an otherwise unbreakable word to wrap when it exceeds the available line width (`overflow-wrap: break-word`). This includes bare text and inline spans, independently of an enclosing card or paragraph. Ordinary word boundaries remain preferred; explicit descendant whitespace/wrapping rules retain ownership. The adapter supplies this default without author-side CSS, and without changing content insets or resize shares. Bootstrap's native card already provides equivalent inherited wrapping; UiContent also supplies it outside cards.

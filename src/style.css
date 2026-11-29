@@ -54,8 +54,16 @@ body {
   display: flow-root;
   width: 100%;
   min-width: 0;
-  padding: 16px;
   min-height: 0;
+}
+.vuetify-content[data-inset='default'] {
+  padding: 1rem;
+}
+.vuetify-content[data-inset='compact'] {
+  padding: var(--vuetify-space-sm, 0.5rem);
+}
+.vuetify-content[data-inset='spacious'] {
+  padding: 1.5rem;
 }
 .vuetify-content[data-inset='none'] {
   padding: 0;
