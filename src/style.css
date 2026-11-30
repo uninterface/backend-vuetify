@@ -5,6 +5,7 @@
 @import 'vuetify/styles';
 
 @import './native-content.css';
+@import './text-presentation.css';
 
 body {
   color: rgb(var(--v-theme-on-background));

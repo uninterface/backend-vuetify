@@ -18,6 +18,14 @@ Shortcut hints use VListItemAction around noninteractive `kbd` content in the ap
 
 Verify matching label starts across ordinary/checkable/icon-bearing rows in a surface, stable alignment when checks toggle, and visible separation before shortcuts and submenu arrows. Verify nested groups, lazy submenus, LTR/RTL and narrow allocations while preserving native focus/dismissal. Popup surfaces may have different content-driven widths; native viewport collision handling may change placement. DOM checks establish markup/state; actual spacing and collision behavior require browser review.
 
+## Native text presentation
+
+This backend supplies `text.presentation.v1` for the core `uiTextStyle`
+binding. At a 16px root font size, steps -2 through 2 resolve to 12, 14, 16, 18 and 22px.
+The mapping uses rem values matching the three native body sizes and the native large title size, with an 18px step in between. Line heights are 1.5 through step 0 and
+1.4 for steps 1 and 2. Weight steps resolve to 400, 600 and 700.
+Muted text uses a mix of native on-surface and surface colors.
+
 ## Content insets
 
 Ordinary `UiContent` uses `1rem` and spacious uses `1.5rem`. Compact
