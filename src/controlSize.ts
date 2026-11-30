@@ -4,7 +4,7 @@ import {
   uiControlSizeQuery,
 } from '@uninterface/uninterface/backend'
 export function useControlSize(
-  component: 'UiButton',
+  component: 'UiButton' | 'UiBadge',
 ): import('vue').ComputedRef<
   'x-small' | 'small' | 'default' | 'large' | 'x-large' | undefined
 >
@@ -12,12 +12,12 @@ export function useControlSize(
   component: string,
 ): import('vue').ComputedRef<'default' | 'comfortable' | 'compact' | undefined>
 export function useControlSize(component: string) {
-  const button = component === 'UiButton'
+  const usesSize = component === 'UiButton' || component === 'UiBadge'
   const result = useUiStrategy(uiControlSizeQuery, [-2, -1, 0, 1, 2])
   return computed(() => {
     if (result.value.status !== 'answered') return undefined
     const value = result.value.value
-    if (!button)
+    if (!usesSize)
       return value === -2 ? 'compact' : value === -1 ? 'comfortable' : 'default'
     return (
       {

@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiBadge maps all five steps to VChip x-small/small/default/large/x-large. It uses native text and inline padding while retaining its flexible badge height for wrapping.
+
 | Controls | Native levels and mapping |
 |---|---|
 | UiTextInput, UiSelect, UiSegmentedSelect, UiCheckbox | -2 / -1 / 0 → compact / comfortable / default density |
