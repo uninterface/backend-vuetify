@@ -2891,3 +2891,17 @@ body,
     display: none;
   }
 }
+
+/* A leaf's supplemental content stays inside its navigation target. */
+.vuetify-navigation-surface .ui-nav-entry-end {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.vuetify-navigation-surface .ui-nav-entry-end:empty {
+  display: none;
+}
+.vuetify-navigation-surface
+  .v-list-item__append:has(> .ui-nav-entry-end:empty) {
+  display: none;
+}

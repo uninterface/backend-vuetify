@@ -1,6 +1,7 @@
 <script setup lang="ts">
   // Recursive fragments retain VListGroup's indentation and nested-item scope.
   defineOptions({ inheritAttrs: false })
+  import { computed, useId } from 'vue'
   import EntryIcon from './EntryIcon.vue'
   import {
     VListGroup,
@@ -9,7 +10,11 @@
   } from 'vuetify/components/VList'
   import { VDivider } from 'vuetify/components/VDivider'
   import { VBtn } from 'vuetify/components/VBtn'
-  import { useUiMenuIconColumn } from '@uninterface/uninterface/backend'
+  import {
+    UiNavEntryEnd,
+    useUiNavEntryEnd,
+    useUiMenuIconColumn,
+  } from '@uninterface/uninterface/backend'
   import type {
     UiEntryViewNode,
     UiEntryStatusViewBinding,
@@ -26,6 +31,9 @@
     expand: [key: string, open: boolean]
     retry: [key?: string]
   }>()
+  const id = useId()
+  const entryEnd = useUiNavEntryEnd()
+  const renderEnd = computed(entryEnd)
   const iconColumn = useUiMenuIconColumn(() => props.entries, {
     group: () => Boolean(props.group),
     reserve: () => true,
@@ -58,7 +66,7 @@
 </script>
 <template>
   <template
-    v-for="node in entries"
+    v-for="(node, index) in entries"
     :key="node.entry.key"
   >
     <VDivider v-if="node.entry.kind === 'separator'" />
@@ -190,6 +198,14 @@
       :aria-current="node.current ? 'page' : undefined"
       :data-entry-key="node.entry.key"
       :aria-label="node.entry.label"
+      :aria-describedby="
+        [
+          node.entry.description ? `${id}-description-${index}` : '',
+          renderEnd ? `${id}-end-${index}` : '',
+        ]
+          .filter(Boolean)
+          .join(' ') || undefined
+      "
       @click="activate(node, $event as MouseEvent)"
     >
       <template
@@ -215,6 +231,24 @@
         >
           {{ node.entry.label }}
         </slot>
+      </template>
+      <template
+        v-if="node.entry.description"
+        #subtitle
+      >
+        <span :id="`${id}-description-${index}`">
+          {{ node.entry.description }}
+        </span>
+      </template>
+      <template
+        v-if="renderEnd"
+        #append
+      >
+        <UiNavEntryEnd
+          :id="`${id}-end-${index}`"
+          :entry="node.entry"
+          :render-end="renderEnd"
+        />
       </template>
     </VListItem>
   </template>
