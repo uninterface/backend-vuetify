@@ -325,6 +325,33 @@ body {
 .vuetify-card[data-card-surface='tinted'] {
   background: var(--vuetify-card-tint);
 }
+.vuetify-card[data-ui-card-link-hovered] {
+  border-color: color-mix(
+    in srgb,
+    rgb(var(--v-theme-primary)) 65%,
+    currentColor
+  );
+}
+.vuetify-card[data-ui-card-current] {
+  border-color: rgb(var(--v-theme-primary));
+  background-color: color-mix(
+    in srgb,
+    rgb(var(--v-theme-primary)) 10%,
+    var(--vuetify-card-base)
+  );
+}
+.vuetify-card[data-ui-card-link-pressed] {
+  border-color: rgb(var(--v-theme-primary));
+  background-color: color-mix(
+    in srgb,
+    rgb(var(--v-theme-primary)) 17%,
+    var(--vuetify-card-base)
+  );
+}
+.vuetify-card[data-ui-card-link-focus-visible] {
+  outline: 2px solid rgb(var(--v-theme-primary));
+  outline-offset: -3px;
+}
 .vuetify-card[data-card-border='dashed'] {
   --vuetify-card-separator-style: dashed;
   border-style: dashed;
@@ -336,6 +363,24 @@ body {
 .vuetify-card[data-card-border='double'] {
   border-style: double;
   border-width: 3px;
+}
+.vuetify-card[data-ui-card-link-disabled] {
+  border-style: dashed;
+  border-color: rgba(var(--v-theme-on-surface), var(--v-disabled-opacity));
+}
+.vuetify-card[data-card-border='dashed'][data-ui-card-link-disabled] {
+  border-style: dotted;
+}
+@media (forced-colors: active) {
+  .vuetify-card[data-ui-card-current],
+  .vuetify-card[data-ui-card-link-pressed],
+  .vuetify-card[data-ui-card-link-focus-visible] {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+  .vuetify-card[data-ui-card-link-disabled] {
+    border-color: GrayText;
+  }
 }
 .vuetify-card > .vuetify-card-header,
 .vuetify-card > .vuetify-card-body,
