@@ -19,9 +19,13 @@
     useTargetListeners()
   import { computed, nextTick, ref, watch, type Directive } from 'vue'
   import { VSelect } from 'vuetify/components/VSelect'
+  import { VChip } from 'vuetify/components/VChip'
   import { selectEscape } from './selectEscape'
   import { VListItem, VListSubheader } from 'vuetify/components/VList'
-  import type { UiMultiSelectViewProps } from '@uninterface/uninterface/backend'
+  import type {
+    UiMultiSelectViewProps,
+    UiMultiSelectViewSlots,
+  } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
   // Vuetify 4.2.5 copies its combobox role to both VField and the input.
   // Keep accessibility and popup state on the actual focusable target only.
@@ -50,6 +54,7 @@
     },
   }
   const props = defineProps<UiMultiSelectViewProps>()
+  const slots = defineSlots<UiMultiSelectViewSlots>()
   const invalidPresentation = useUiFieldFailure(() => props.binding)
   const select = ref<InstanceType<typeof VSelect>>()
   const opened = ref(false)
@@ -87,15 +92,19 @@
         },
       })),
   ])
-  const sourceDescription = computed(
-    () =>
+  function sourceDescription() {
+    return (
       [
         description.value,
         props.status.message ? `${props.binding.id}-source-status` : undefined,
+        slots.value && props.value.length
+          ? `${props.binding.id}-selected-label`
+          : undefined,
       ]
         .filter(Boolean)
-        .join(' ') || undefined,
-  )
+        .join(' ') || undefined
+    )
+  }
   function requestLoad() {
     if (!props.binding.disabled) emit('requestLoad')
   }
@@ -178,7 +187,7 @@
         :loading="status.pending"
         :aria-busy="binding.validating || status.pending || undefined"
         :aria-required="binding.required || undefined"
-        :aria-describedby="sourceDescription"
+        :aria-describedby="sourceDescription()"
         :aria-invalid="binding.invalid || undefined"
         :rules="[]"
         @update:model-value="update"
@@ -209,10 +218,46 @@
               :data-uninterface-key="item.value"
               role="option"
               :aria-disabled="item.props.disabled || undefined"
-            />
+              :aria-label="slots.option ? item.label : undefined"
+            >
+              <template
+                v-if="slots.option"
+                #title
+              >
+                <span aria-hidden="true">
+                  <slot
+                    name="option"
+                    v-bind="item"
+                  />
+                </span>
+              </template>
+            </VListItem>
           </template>
         </template>
+        <template
+          v-if="slots.value"
+          #chip="{ item, internalItem, props: chipProps }"
+        >
+          <VChip
+            v-bind="chipProps"
+            :disabled="internalItem.props.disabled"
+          >
+            <span aria-hidden="true">
+              <slot
+                name="value"
+                v-bind="item"
+              />
+            </span>
+          </VChip>
+        </template>
       </VSelect>
+      <span
+        v-if="slots.value && value.length"
+        :id="`${binding.id}-selected-label`"
+        class="vuetify-sr-only"
+      >
+        {{ selection.map((option) => option.label).join(', ') }}
+      </span>
       <span
         :id="`${binding.id}-source-status`"
         :data-uninterface-source-state="status.state"

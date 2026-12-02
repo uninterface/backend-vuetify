@@ -130,6 +130,7 @@ export const uiTestAdapter: UiTestAdapter = {
   select(control) {
     return {
       kind: 'composite',
+      selectedLabelInValue: true,
       trigger: control.locator(
         'xpath=ancestor::*[contains(concat(" ", normalize-space(@class), " "), " v-field ")][1]',
       ),

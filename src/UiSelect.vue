@@ -21,7 +21,10 @@
   import { VSelect } from 'vuetify/components/VSelect'
   import { selectEscape } from './selectEscape'
   import { VListItem, VListSubheader } from 'vuetify/components/VList'
-  import type { UiSelectViewProps } from '@uninterface/uninterface/backend'
+  import type {
+    UiSelectViewProps,
+    UiSelectViewSlots,
+  } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
   // Vuetify 4.2.5 copies its combobox role to both VField and the input.
   // Keep accessibility and popup state on the actual focusable target only.
@@ -50,6 +53,7 @@
     },
   }
   const props = defineProps<UiSelectViewProps>()
+  defineSlots<UiSelectViewSlots>()
   const invalidPresentation = useUiFieldFailure(() => props.binding)
   const select = ref<InstanceType<typeof VSelect>>()
   const emit = defineEmits<{
@@ -203,10 +207,31 @@
               :data-uninterface-key="item.value"
               role="option"
               :aria-disabled="item.props.disabled || undefined"
-            />
+              :aria-label="$slots.option ? item.label : undefined"
+            >
+              <template
+                v-if="$slots.option"
+                #title
+              >
+                <span aria-hidden="true">
+                  <slot
+                    name="option"
+                    v-bind="item"
+                  />
+                </span>
+              </template>
+            </VListItem>
           </template>
         </template>
-        <template #selection="{ item }">{{ item.label }}</template>
+        <template #selection="{ item }">
+          <span
+            v-if="$slots.value"
+            aria-hidden="true"
+          >
+            <slot name="value" />
+          </span>
+          <template v-else>{{ item.label }}</template>
+        </template>
       </VSelect>
       <span
         :id="`${binding.id}-source-status`"

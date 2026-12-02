@@ -1,11 +1,19 @@
 # Selection, feedback and panels
 
+## Single-select display slots
+
 This backend provides `layout.inline.v1` for peer layouts. Inline linear,
 flow, and start/end views use phrasing-compatible allocation and root
 wrappers with the same spacing policy as the ordinary layouts. Core uses
 that spacing policy for the inline grid.
 
+
+`UiSelect` maps option content to the title of the native `VListItem` under `VSelect`'s `item` slot. Closed content uses `VSelect`'s `selection` slot. Vuetify still receives the text label as its item title and selected input value.
+The backend declares `input.select.single.v2` and both rich presentation capabilities.
+
 ## Multiple selection
+
+`UiMultiSelect` supports `input.select.multiple.v2`. The option slot fills the VListItem title. The value slot fills each native VChip in the selection. It also declares both rich rendering capabilities.
 
 UiMultiSelect uses VSelect multiple and displays each selected label as a native chip. Chips and long chip labels wrap within the input. Use the choices popup to deselect an individual choice or the native clear icon or keyboard to clear editable selections.
 
