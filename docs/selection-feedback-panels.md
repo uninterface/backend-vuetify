@@ -1,5 +1,10 @@
 # Selection, feedback and panels
 
+This backend provides `layout.inline.v1` for peer layouts. Inline linear,
+flow, and start/end views use phrasing-compatible allocation and root
+wrappers with the same spacing policy as the ordinary layouts. Core uses
+that spacing policy for the inline grid.
+
 ## Multiple selection
 
 UiMultiSelect uses VSelect multiple and displays each selected label as a native chip. Chips and long chip labels wrap within the input. Use the choices popup to deselect an individual choice or the native clear icon or keyboard to clear editable selections.

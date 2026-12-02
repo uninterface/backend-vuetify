@@ -14,6 +14,7 @@
   import {
     flowSpacerItemStyle,
     flowSpacerLayoutStyle,
+    useUiFlowSpacerWrap,
     startEndLayoutItemStyle,
     UiLayoutSeparators,
     useUiLayoutResizeView,
@@ -28,7 +29,7 @@
         uiLayoutPresentation.peerSpacingLevels?.[props.binding.density]) ||
       uiLayoutPresentation.peerSpacing,
   )
-  const gapProbe = useTemplateRef('gapProbe')
+  const gapProbe = useTemplateRef<HTMLElement>('gapProbe')
   const gap = shallowRef({ row: '0px', column: '0px' })
   const spacerGap = computed(() =>
     props.binding.direction === 'vertical' ? gap.value.row : gap.value.column,
@@ -56,6 +57,11 @@
   })
   const { resizeRoot, itemId, boundaryAfter, onKeydown, onPointerdown } =
     useUiLayoutResizeView(() => props.binding)
+  const spacersAtWrap = useUiFlowSpacerWrap(
+    resizeRoot,
+    () => props.binding,
+    itemId,
+  )
   const framingAfter = (key: string) =>
     props.binding.framing?.boundaries.find((boundary) => boundary.first === key)
   const raisedEdges = (key: string) =>
@@ -94,11 +100,12 @@
       return [share]
     })
     // The other axis stays reachable via scrolling if it also overflows a scrollport.
+    const display = b.wrap ? 'flex' : 'grid'
     const scrolling = b.scroll !== 'none' || b.resizeOverflow
     return {
       isolation: b.framing ? 'isolate' : undefined,
       gap: b.spacing === 'none' ? 0 : spacing.value.gap,
-      display: b.wrap ? 'flex' : 'grid',
+      display: b.inline ? `inline-${display}` : display,
       flexWrap: b.wrap ? 'wrap' : undefined,
       // Content-sized tracks stay together instead of stretching along the flow.
       justifyContent:
@@ -130,7 +137,8 @@
   })
 </script>
 <template>
-  <div
+  <component
+    :is="binding.inline ? 'span' : 'div'"
     ref="resizeRoot"
     class="vuetify-layout"
     :class="binding.spacing === 'none' ? undefined : spacing.class"
@@ -154,7 +162,8 @@
       v-for="key in binding.items"
       :key="key"
     >
-      <div
+      <component
+        :is="binding.inline ? 'span' : 'div'"
         :id="itemId(key)"
         v-ui-z-part="binding.zItems?.[key]"
         class="vuetify-layout-item"
@@ -168,7 +177,12 @@
                 position: 'relative',
               }
             : (startEndLayoutItemStyle(binding, key) ??
-              flowSpacerItemStyle(binding, key, spacerGap))
+              flowSpacerItemStyle(
+                binding,
+                key,
+                spacerGap,
+                spacersAtWrap.has(key),
+              ))
         "
       >
         <slot :name="key" />
@@ -184,7 +198,7 @@
         >
           <span class="vuetify-layout-edge-shadow elevation-4" />
         </span>
-      </div>
+      </component>
       <div
         v-if="boundaryAfter(key)"
         class="vuetify-layout-resizer"
@@ -219,11 +233,12 @@
       color="rgba(var(--v-border-color), var(--v-border-opacity))"
       thickness="var(--vuetify-layout-separator-size)"
     />
-    <div
+    <component
+      :is="binding.inline ? 'span' : 'div'"
       v-if="binding.spacers?.length && binding.items.length > 1"
       ref="gapProbe"
       class="vuetify-layout-gap-probe"
       aria-hidden="true"
     />
-  </div>
+  </component>
 </template>
