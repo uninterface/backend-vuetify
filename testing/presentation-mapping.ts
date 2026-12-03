@@ -38,7 +38,7 @@ export const presentationParts = {
   },
   progressBar(bar) {
     return {
-      track: bar,
+      track: bar.locator(':scope > .v-progress-linear'),
       fill: bar.locator(
         '.v-progress-linear__determinate,.v-progress-linear__indeterminate.long',
       ),

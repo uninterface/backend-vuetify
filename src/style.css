@@ -1170,6 +1170,64 @@ body,
   min-block-size: 0;
   min-inline-size: 0;
 }
+/* The outlined label straddles the top edge. Clip the workflow content
+   inside the field so the native label and notch can paint in full. */
+.vuetify-upload-region.v-field--variant-outlined {
+  overflow: visible;
+}
+.vuetify-upload-region.v-field--variant-outlined .vuetify-upload-content {
+  overflow: clip;
+}
+/* Replace the native boundary in dotted mode, keeping VField's color,
+   emphasis and focus/drag state without adding to the region's allocation. */
+.vuetify-upload-region[data-boundary='dotted'] > .v-field__outline {
+  border-radius: inherit;
+}
+.vuetify-upload-region[data-boundary='dotted']:not(.v-field--variant-outlined)
+  > .v-field__outline::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  border: 1px dotted currentColor;
+  border-radius: inherit;
+  opacity: var(--v-field-border-opacity);
+}
+.vuetify-upload-region[data-boundary='dotted'].v-field--focused:not(
+    .v-field--variant-outlined
+  )
+  > .v-field__outline::before {
+  border-width: 2px;
+}
+.vuetify-upload-region[data-boundary='dotted']:not(.v-field--variant-outlined)
+  > .v-field__outline::after {
+  display: none;
+}
+/* An outlined VField already has a perimeter with a notch for the label. */
+.vuetify-upload-region[data-boundary='dotted'].v-field--variant-outlined
+  > .v-field__outline
+  > :is(.v-field__outline__start, .v-field__outline__end),
+.vuetify-upload-region[data-boundary='dotted'].v-field--variant-outlined
+  > .v-field__outline
+  > .v-field__outline__notch::before,
+.vuetify-upload-region[data-boundary='dotted'].v-field--variant-outlined
+  > .v-field__outline
+  > .v-field__outline__notch::after {
+  border-style: dotted;
+}
+@media (forced-colors: active) {
+  /* Focus already emphasizes VField. Forced colors can make its drag color
+     indistinguishable, so paint a separate stroke inside the native border.
+     https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+  .vuetify-upload-region[data-dragging]:focus-within::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 2px solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
+  }
+}
 /* Keep disabled drops intercepted instead of allowing browser navigation. */
 .vuetify-upload-region.v-field--disabled {
   pointer-events: auto;

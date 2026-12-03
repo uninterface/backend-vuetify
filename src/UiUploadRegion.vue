@@ -85,6 +85,7 @@
         'vuetify-required-control': requiredMarker,
         'vuetify-required-prefix': requiredPrefix,
       }"
+      :data-boundary="boundary"
       :data-extent="extent"
       :style="
         allocatedHeight === undefined

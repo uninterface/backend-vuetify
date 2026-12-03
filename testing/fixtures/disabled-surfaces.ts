@@ -15,10 +15,18 @@ import {
   createUiFileDescriptorFromFile,
   type UiFileDescriptor,
   type UiUploadRegionAction,
+  type UiUploadRegionProps,
 } from '@uninterface/uninterface'
 import { createUiApplication } from '@uninterface/uninterface/setup'
+import { VDefaultsProvider } from 'vuetify/components/VDefaultsProvider'
 
-export async function mount() {
+export async function mount(
+  options: {
+    outlined?: boolean
+    boundary?: UiUploadRegionProps['boundary']
+    extent?: UiUploadRegionProps['extent']
+  } = {},
+) {
   const disabled = ref(false),
     readonly = ref(false)
   const file = createUiFieldControl<UiFileDescriptor<File> | null>(null)
@@ -64,55 +72,67 @@ export async function mount() {
   }
   const host = document.createElement('main')
   document.body.append(host)
+  const contents = {
+    render: () =>
+      h(
+        UiApp,
+        {},
+        {
+          default: () => [
+            section('ordinary', () =>
+              h(UiField, { field: ordinary, label: 'Ordinary' }, () =>
+                h(UiTextInput, restrictions()),
+              ),
+            ),
+            section('file', () =>
+              h(UiField, { field: file, label: 'File' }, () =>
+                h(UiFileInput, { ...restrictions(), ref: handle('file') }),
+              ),
+            ),
+            section('frame', () =>
+              h(UiField, { field: shared, label: 'Shared' }, () =>
+                h(
+                  UiInputFrame,
+                  { ...restrictions(), ref: handle('frame') },
+                  () => [
+                    h('span', { 'data-prefix': '' }, 'Prefix'),
+                    h(UiTextInput),
+                    h(
+                      UiButton,
+                      { onClick: () => shared.set('') },
+                      () => 'Clear',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            section('upload', () =>
+              h(UiField, { field: uploaded, label: 'Upload' }, () =>
+                h(UiUploadRegion, {
+                  ...restrictions(),
+                  binding: workflow.bindings.region,
+                  boundary: options.boundary,
+                  extent: options.extent,
+                  actions: actions.value,
+                  ref: handle('upload'),
+                }),
+              ),
+            ),
+          ],
+        },
+      ),
+  }
   const app = createUiApplication(
-    {
-      render: () =>
-        h(
-          UiApp,
-          {},
-          {
-            default: () => [
-              section('ordinary', () =>
-                h(UiField, { field: ordinary, label: 'Ordinary' }, () =>
-                  h(UiTextInput, restrictions()),
-                ),
-              ),
-              section('file', () =>
-                h(UiField, { field: file, label: 'File' }, () =>
-                  h(UiFileInput, { ...restrictions(), ref: handle('file') }),
-                ),
-              ),
-              section('frame', () =>
-                h(UiField, { field: shared, label: 'Shared' }, () =>
-                  h(
-                    UiInputFrame,
-                    { ...restrictions(), ref: handle('frame') },
-                    () => [
-                      h('span', { 'data-prefix': '' }, 'Prefix'),
-                      h(UiTextInput),
-                      h(
-                        UiButton,
-                        { onClick: () => shared.set('') },
-                        () => 'Clear',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              section('upload', () =>
-                h(UiField, { field: uploaded, label: 'Upload' }, () =>
-                  h(UiUploadRegion, {
-                    ...restrictions(),
-                    binding: workflow.bindings.region,
-                    actions: actions.value,
-                    ref: handle('upload'),
-                  }),
-                ),
-              ),
-            ],
-          },
-        ),
-    },
+    options.outlined
+      ? {
+          render: () =>
+            h(
+              VDefaultsProvider,
+              { defaults: { VField: { variant: 'outlined' } } },
+              () => h(contents),
+            ),
+        }
+      : contents,
     { colorMode: { document } },
   )
   app.config.errorHandler = (error) => errors.push(String(error))

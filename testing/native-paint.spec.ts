@@ -1,5 +1,8 @@
 import { test, expect } from '@playwright/test'
-import { createUiTest } from '@uninterface/testing/playwright'
+import {
+  createUiTest,
+  expectContainedFocusPaint,
+} from '@uninterface/testing/playwright'
 import type { Locator, Page } from '@playwright/test'
 import { uiTestAdapter } from './index'
 import type { mount as mountProgress } from './fixtures/progress-bar'
@@ -170,6 +173,94 @@ test('upload and input frame use coordinated native focus paint', async ({
       expect(frame.classes).toContain('v-field--focused')
     }
 })
+
+for (const boundary of ['input', 'dotted'] as const) {
+  test(`the ${boundary} outlined upload paints its full floating label`, async ({
+    page,
+  }) => {
+    await openSurfaces(page)
+    await page.evaluate(async (boundary) => {
+      const surface = window as unknown as SurfacesPage
+      surface.fixture = await surface.Fixture.mount({
+        outlined: true,
+        boundary,
+        extent: 'compact',
+      })
+    }, boundary)
+    const host = page.locator('[data-surface=upload]')
+    const region = host.getByRole('group', { name: 'Upload', exact: true })
+    const before = host.locator('[data-before]')
+    await before.evaluate((element) => {
+      element.style.marginBlockEnd = '1rem'
+    })
+    const outline = region.locator('.v-field__outline')
+    const borderStyle = boundary === 'dotted' ? 'dotted' : 'solid'
+    await expect(outline.locator('.v-field__outline__start')).toHaveCSS(
+      'border-top-style',
+      borderStyle,
+    )
+    const notch = outline.locator('.v-field__outline__notch')
+    const label = notch.getByText('Upload', { exact: true })
+    await expect(label).toBeVisible()
+    expect(
+      await notch.evaluate((element) => ({
+        topOpacity: getComputedStyle(element, '::before').opacity,
+        bottomStyle: getComputedStyle(element, '::after').borderBottomStyle,
+      })),
+    ).toEqual({ topOpacity: '0', bottomStyle: borderStyle })
+
+    const { chooser, chooserFocus } = await createUiTest(
+      page,
+      uiTestAdapter,
+    ).uploadRegion(region)
+    for (const forcedColors of ['none', 'active'] as const) {
+      await page.emulateMedia({ forcedColors })
+      await before.focus()
+      await page.keyboard.press('Tab')
+      await expect(chooser).toBeFocused()
+      await expectContainedFocusPaint(chooserFocus)
+      const labelPaint = await label.evaluate((element) => {
+        const field = element.closest('.v-field')!.getBoundingClientRect()
+        const bounds = element.getBoundingClientRect()
+        // The native label ignores pointer events. Temporarily enable hit testing
+        // to detect ancestor clipping where the label crosses the top border.
+        element.style.pointerEvents = 'auto'
+        try {
+          const hit = document.elementFromPoint(
+            bounds.left + bounds.width / 2,
+            (bounds.top + field.top) / 2,
+          )
+          return {
+            straddlesBorder:
+              bounds.top < field.top && bounds.bottom > field.top,
+            visibleAboveBorder: element.contains(hit),
+          }
+        } finally {
+          element.style.removeProperty('pointer-events')
+        }
+      })
+      expect(labelPaint).toEqual({
+        straddlesBorder: true,
+        visibleAboveBorder: true,
+      })
+    }
+
+    const content = region.locator('.vuetify-upload-content')
+    await expect(content).toHaveCSS('overflow', 'clip')
+    const initialSize = await region.boundingBox()
+    await page.evaluate(() =>
+      (window as unknown as SurfacesPage).fixture.retained(true),
+    )
+    const remove = region.getByRole('button', { name: 'Remove file' })
+    await expect(remove).toBeFocused()
+    expect(await region.boundingBox()).toEqual(initialSize)
+    expect(
+      await content.evaluate((element) => element.scrollHeight),
+    ).toBeLessThanOrEqual(
+      await content.evaluate((element) => element.clientHeight + 1),
+    )
+  })
+}
 
 test('feedback footer uses its native action direction', async ({ page }) => {
   await openFeedback(page)
