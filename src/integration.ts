@@ -25,7 +25,10 @@ export default {
     aliases: { zh: 'zh-Hans' },
   },
   icons,
-  measurements: { 'navigation-rail-inline-size': '4rem' },
+  measurements: {
+    'navigation-rail-icon-size': '1.5rem',
+    'navigation-rail-inline-size': '4rem',
+  },
   create({ nativeLocale, i18n, ssr }) {
     const nativeScope = effectScope(true)
     const vuetify = nativeScope.run(() =>

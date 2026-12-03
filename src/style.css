@@ -1114,6 +1114,9 @@ body,
   grid-template-columns: max-content 0;
   justify-content: start;
 }
+.vuetify-entry-item-rail > .v-list-item__prepend > .vuetify-entry-icon {
+  font-size: var(--uninterface-measure-navigation-rail-icon-size, 1.5em);
+}
 .vuetify-navigation-surface .vuetify-entry-list.v-list > li + li {
   margin-block-start: 4px;
 }
