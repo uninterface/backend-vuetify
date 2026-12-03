@@ -47,7 +47,8 @@
     open-strategy="multiple"
     nav
     slim
-    density="comfortable"
+    density="compact"
+    :lines="false"
     :aria-label="label"
     :aria-busy="status?.pending || undefined"
     @update:opened="expand"

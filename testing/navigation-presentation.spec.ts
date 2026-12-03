@@ -113,6 +113,7 @@ for (const mode of ['vertical-tree', 'vertical-popup', 'icon-popup']) {
               end: bounds.right,
               labelStart: label.left,
               iconStart: icon.left,
+              iconHeight: icon.height,
               height: bounds.height,
             }
           }),
@@ -124,7 +125,10 @@ for (const mode of ['vertical-tree', 'vertical-popup', 'icon-popup']) {
           Math.abs(rows[depth].iconStart - rows[depth - 1].labelStart),
         ).toBeLessThanOrEqual(1)
       }
-      for (const row of rows) expect(row.height).toBeCloseTo(44, 0)
+      for (const row of rows) {
+        expect(row.height).toBeCloseTo(32, 0)
+        expect(row.iconHeight).toBeCloseTo(24, 0)
+      }
       expect(
         Math.max(...rows.map((row) => row.end)) -
           Math.min(...rows.map((row) => row.end)),
