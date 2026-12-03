@@ -245,6 +245,7 @@
         #append
       >
         <UiNavEntryEnd
+          class="v-list-item-title"
           :id="`${id}-end-${index}`"
           :entry="node.entry"
           :render-end="renderEnd"

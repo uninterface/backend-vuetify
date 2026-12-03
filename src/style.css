@@ -2940,10 +2940,11 @@ body,
   }
 }
 
-/* A leaf's supplemental content stays inside its navigation target. */
+/* Use native navigation title typography without clipping supplemental content. */
 .vuetify-navigation-surface .ui-nav-entry-end {
   flex: none;
   margin-inline-start: auto;
+  overflow: visible;
   white-space: nowrap;
 }
 .vuetify-navigation-surface .ui-nav-entry-end:empty {

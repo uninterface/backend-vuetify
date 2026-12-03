@@ -21,6 +21,8 @@ The `end` slot adds passive content to labelled vertical-tree leaf rows
 contributes to the target's accessible description. An authored entry
 description appears in the native list item subtitle and stays available
 with or without end content. Empty end content takes no space.
+The append slot uses the native navigation title typography as its default.
+Text styles applied to authored slot content take precedence.
 
 Icon-popup uses labelled flyouts and accessible root names; missing root destination icons receive neutral menu-item artwork without changing modes. Navigation labels are required. Responsive selection is application-owned; UiNavbar does not automatically collapse.
 
