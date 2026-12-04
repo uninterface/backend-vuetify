@@ -45,6 +45,14 @@
     () => props.descriptionBinding ?? props.binding,
     'replace-help',
   )
+  function inputAttributes() {
+    const { role, ...attrs } = surfaceAttributes()
+    // VTextField's role prop writes to both the wrapper and input. A forced
+    // HTML attribute travels through Vuetify's native input attribute path.
+    return role === 'spinbutton'
+      ? { ...attrs, '^role': role }
+      : { ...attrs, role }
+  }
   const controlSize = useControlSize('UiTextInput')
 </script>
 <template>
@@ -71,7 +79,7 @@
       ref="element"
       v-target-listeners
       v-bind="{
-        ...surfaceAttributes(),
+        ...inputAttributes(),
         ...presentation,
         ...(frame?.owner === 'parent'
           ? {

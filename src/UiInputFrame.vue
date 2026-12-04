@@ -8,11 +8,17 @@
     useUiInputFrameSurface,
     type UiInputFrameViewProps,
   } from '@uninterface/uninterface/backend'
-  import { provide } from 'vue'
+  import { computed, provide, useAttrs } from 'vue'
+  import { numberInputVariantKey } from './numberInputPresentation'
   import { fieldLayoutKey, useFieldPresentation } from './fieldLayout'
   import { useControlSize } from './controlSize'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiInputFrameViewProps>()
+  const viewAttrs = useAttrs()
+  provide(
+    numberInputVariantKey,
+    computed(() => viewAttrs['data-ui-number-input']),
+  )
   const emit = defineEmits<{ enter: []; leave: [] }>()
   const { attrs, focused, focus } = useUiInputFrameSurface(props, emit)
   defineExpose({ focus })

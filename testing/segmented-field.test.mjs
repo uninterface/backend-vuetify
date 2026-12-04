@@ -118,7 +118,10 @@ test('Vuetify segmented fields integrate floating labels, native field states an
     )
     example.state.failure = 'none'
     await example.tick()
-    assert.ok(!surface().classList.contains('v-field--error'))
+    assert.ok(
+      surface().classList.contains('v-field--error'),
+      'suppressing the error message retains the native invalid highlight',
+    )
     assert.equal(group.getAttribute('aria-invalid'), 'true')
     assert.match(
       host.querySelector('.vuetify-field-feedback').textContent,

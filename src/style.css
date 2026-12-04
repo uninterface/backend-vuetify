@@ -2278,7 +2278,8 @@ body,
   max-inline-size: min(100%, var(--ui-text-max-width, 100%));
 }
 
-.vuetify-button-host[data-ui-control-frame='parent'] > .v-btn {
+.vuetify-button-host[data-ui-control-frame='parent']
+  > .v-btn:not([data-ui-number-step]) {
   height: auto;
   min-height: 1.5em;
   padding-block: 0;
@@ -2302,6 +2303,115 @@ body,
 }
 .v-input[data-ui-frame-editor] {
   align-self: baseline;
+}
+
+/* VNumberInput's action placements around the field-owned text draft. */
+.vuetify-input-frame-host:has([data-ui-number-input]),
+.vuetify-input-frame:has([data-ui-number-input]) {
+  /* Vuetify applies its locale direction to both native wrappers. The split
+     arrangement follows the surrounding field's direction as well. */
+  direction: inherit;
+}
+.vuetify-input-frame:has([data-ui-number-input]) {
+  --vuetify-number-action-width: 40px;
+  --vuetify-number-label-start: var(--v-field-padding-start);
+  /* VField uses 6px of inner padding next to an affix. */
+  --vuetify-number-label-end: calc(var(--vuetify-number-action-width) + 6px);
+}
+.vuetify-input-frame:has([data-ui-number-input='split']) {
+  --vuetify-number-action-width: 48px;
+  --vuetify-number-label-start: var(--vuetify-number-label-end);
+}
+.vuetify-input-frame:has([data-ui-number-input])
+  > .v-field__field
+  > .v-field-label {
+  margin-inline: var(--vuetify-number-label-start)
+    var(--vuetify-number-label-end);
+  max-inline-size: calc(
+    100% - var(--vuetify-number-label-start) - var(--vuetify-number-label-end)
+  );
+}
+.vuetify-input-frame-content[data-ui-number-input] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    'editor increase'
+    'editor decrease';
+  gap: 1px 0;
+  padding-block: 0;
+  padding-inline-end: 0;
+}
+.vuetify-input-frame-content[data-ui-number-input='split'] {
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-areas: 'decrease editor increase';
+  padding-inline-start: 0;
+}
+/* VLocaleProvider is display: contents, so its editor is the grid item. */
+.vuetify-input-frame-content[data-ui-number-input]
+  > .v-locale-provider
+  > [data-ui-frame-editor] {
+  grid-area: editor;
+  align-self: center;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: none;
+  padding-block: var(--v-field-input-padding-top)
+    var(--v-field-input-padding-bottom);
+}
+.vuetify-input-frame-content[data-ui-number-input] input[role='spinbutton'] {
+  inline-size: 100%;
+}
+.vuetify-input-frame-content[data-ui-number-input='split']
+  input[role='spinbutton'] {
+  text-align: center;
+}
+.vuetify-input-frame-content[data-ui-number-input] > .vuetify-button-host {
+  position: relative;
+  display: flex;
+  align-self: stretch;
+  contain: size;
+  inline-size: var(--vuetify-number-action-width);
+}
+.vuetify-input-frame-content[data-ui-number-input]
+  > .vuetify-button-host:has([data-ui-number-step='decrease']) {
+  grid-area: decrease;
+}
+.vuetify-input-frame-content[data-ui-number-input]
+  > .vuetify-button-host:has([data-ui-number-step='increase']) {
+  grid-area: increase;
+}
+.vuetify-input-frame-content[data-ui-number-input]
+  > .vuetify-button-host
+  > .v-btn {
+  block-size: 100%;
+  min-block-size: 0;
+  border-radius: 0;
+  color: inherit;
+}
+.vuetify-number-step-divider {
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 22.5%;
+  pointer-events: none;
+}
+.vuetify-input-frame-content[data-ui-number-input='split']
+  .vuetify-number-step-divider {
+  inset-block-start: 50%;
+  inset-inline: auto;
+  margin: 0;
+  transform: translateY(-50%);
+}
+.vuetify-input-frame-content[data-ui-number-input='split']
+  > .vuetify-button-host:has([data-ui-number-step='decrease'])
+  > .vuetify-number-step-divider {
+  inset-inline-end: 0;
+}
+.vuetify-input-frame-content[data-ui-number-input='split']
+  > .vuetify-button-host:has([data-ui-number-step='increase'])
+  > .vuetify-number-step-divider {
+  inset-inline-start: 0;
 }
 
 .vuetify-button:not(.v-btn--icon) {

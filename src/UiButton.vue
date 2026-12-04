@@ -3,13 +3,16 @@
   useUiZView()
 
   import { useControlSize } from './controlSize'
-  import { ref } from 'vue'
+  import { computed, inject, ref, useAttrs } from 'vue'
+  import { numberInputVariantKey } from './numberInputPresentation'
   import {
     focusUiTarget,
     useUiButtonPresentation,
   } from '@uninterface/uninterface/backend'
   import { VProgressCircular } from 'vuetify/components/VProgressCircular'
   import { VBtn } from 'vuetify/components/VBtn'
+  import { VDivider } from 'vuetify/components/VDivider'
+  import { VIcon } from 'vuetify/components/VIcon'
   import type { UiButtonViewProps } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
   const props = withDefaults(defineProps<UiButtonViewProps>(), {
@@ -30,6 +33,16 @@
     hint,
   } = useUiButtonPresentation(props, { collectionActionVariant: 'bordered' })
   const controlSize = useControlSize('UiButton')
+  const attrs = useAttrs()
+  const numberVariant = inject(numberInputVariantKey, undefined)
+  const numeric = computed(
+    () => numberVariant?.value && Boolean(attrs['data-ui-number-step']),
+  )
+  const stepIcon = computed(() => {
+    const increase = attrs['data-ui-number-step'] === 'increase'
+    if (numberVariant?.value === 'split') return increase ? '$plus' : '$minus'
+    return increase ? '$collapse' : '$expand'
+  })
 </script>
 <template>
   <span
@@ -41,7 +54,13 @@
       :block="
         buttonWidth() === undefined ? undefined : buttonWidth() === 'full'
       "
-      :size="controlSize"
+      :size="
+        numeric
+          ? numberVariant === 'stack'
+            ? 'small'
+            : 'default'
+          : controlSize
+      "
       ref="element"
       class="vuetify-button"
       v-bind="$attrs"
@@ -50,7 +69,7 @@
       :title="hint()"
       :data-ui-button-variant="buttonVariant()"
       :color="
-        buttonVariant() === 'neutral'
+        numeric || buttonVariant() === 'neutral'
           ? ''
           : color === 'danger'
             ? 'error'
@@ -80,7 +99,7 @@
               } as const
             )[buttonVariant()!]
       "
-      :icon="iconOnly()"
+      :icon="Boolean(numeric) || iconOnly()"
       :disabled="disabled || loading"
       :loading="loading"
       :aria-busy="loading || undefined"
@@ -103,7 +122,13 @@
       >
         <slot name="icon" />
       </span>
+      <VIcon
+        v-if="numeric"
+        :icon="stepIcon"
+        aria-hidden="true"
+      />
       <span
+        v-else
         class="vuetify-button-label"
         :class="{ 'vuetify-sr-only vuetify-button-label-hidden': iconOnly() }"
       >
@@ -117,6 +142,17 @@
         />
       </template>
     </VBtn>
+    <VDivider
+      v-if="
+        numeric &&
+        (numberVariant === 'split' ||
+          attrs['data-ui-number-step'] === 'decrease')
+      "
+      class="vuetify-number-step-divider"
+      :vertical="numberVariant === 'split'"
+      length="55%"
+      aria-hidden="true"
+    />
     <span
       class="vuetify-sr-only vuetify-button-status"
       role="status"

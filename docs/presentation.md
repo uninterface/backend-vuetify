@@ -206,7 +206,11 @@ UiInputFrame composes sub-inputs and supporting content into one input-styled co
 
 ## Shared input frames
 
-A sole input frame presents its field's help and below-field errors in one native, inset VInput details row. Each editor in the frame can reference the same help or error. Multiple frames in one field share the outer field feedback. Help/error coexistence and tooltip strategies also use the outer field feedback.
+`UiNumberInput` uses Vuetify's small native icon buttons and an inset `VDivider` in the trailing stack. Split uses the native minus and plus icon aliases and centers the value between short dividers. The field height governs the action allocation. The adapter composes `VField`, `VTextField` and `VBtn` around the field-owned draft. Vuetify 4.2.5's `VNumberInput` exposes a numeric model and increment and decrement slots. Its internal editor still parses the draft and clamps or clears it on blur. A field with a maximum of 3 needs to retain a typed `4` alongside the validation error.
+
+When upgrading Vuetify, review `VNumberInput` for a supported raw-text binding or replaceable editor. Direct use can replace the adapter layout once the native component can keep incomplete drafts and out-of-bounds text through blur, delegate step actions to the field codec, and retain the field's help, validation and restrictions. The [browser comparison](../testing/number-input.spec.ts) checks the installed native layouts and verifies retention of the out-of-bounds draft.
+
+A sole input frame, including the one used by `UiNumberInput`, presents its field's help and below-field errors in one native, inset VInput details row. Each editor in the frame can reference the same help or error. Multiple frames in one field share the outer field feedback. Help/error coexistence and tooltip strategies also use the outer field feedback.
 
 Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
