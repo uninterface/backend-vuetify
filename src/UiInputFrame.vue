@@ -21,8 +21,14 @@
     () => props.descriptionBinding,
     'replace-help',
   )
-  const { field, presentation, requiredMarker, requiredPrefix } =
-    useFieldPresentation(true, true)
+  const {
+    field,
+    presentation,
+    messageId,
+    nativeFrameDetails,
+    requiredMarker,
+    requiredPrefix,
+  } = useFieldPresentation(true, 'native-details')
   // The compound frame is one field presenter. Its parts must not register
   // separate labels/details; a nested UiField may establish its own context.
   provide(fieldLayoutKey, undefined)
@@ -37,7 +43,12 @@
     :disabled="binding.disabled"
     :error="invalid"
     :rules="[]"
-    hide-details
+    :messages="nativeFrameDetails ? presentation.messages : undefined"
+    :error-messages="
+      nativeFrameDetails ? presentation.errorMessages : undefined
+    "
+    :hide-details="nativeFrameDetails ? presentation.hideDetails : true"
+    :indent-details="nativeFrameDetails"
   >
     <!-- Parts and supporting content remain visible even for an empty value.
          Keep the native label floated, independently of business dirty state. -->
@@ -75,5 +86,11 @@
         </div>
       </template>
     </VField>
+    <template
+      v-if="nativeFrameDetails"
+      #message="{ message }"
+    >
+      <span :id="messageId">{{ message }}</span>
+    </template>
   </VInput>
 </template>

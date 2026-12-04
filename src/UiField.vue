@@ -44,8 +44,13 @@
   const checkableControls = ref(0)
   const floatingControls = ref(0)
   const frameControls = ref(0)
+  const nativeDetailsFrames = ref(0)
   const frameLabel = computed(
     () => frameControls.value === 1 && controls.value === 1,
+  )
+  // A sole input frame can present one details row for all of its parts.
+  const nativeFrameDetails = computed(
+    () => frameLabel.value && nativeDetailsFrames.value === 1,
   )
   import { useCheckableDescriptionAlignment } from './checkableDescription'
   useCheckableDescriptionAlignment(
@@ -59,16 +64,19 @@
   provide(fieldLayoutKey, {
     binding: computed(() => props.binding),
     frameLabel,
+    nativeFrameDetails,
     deferredIssue,
     registerControl(floating, frame = false, checkable = false) {
       controls.value++
       if (checkable) checkableControls.value++
       if (frame) frameControls.value++
+      if (frame === 'native-details') nativeDetailsFrames.value++
       if (floating) floatingControls.value++
       return () => {
         controls.value--
         if (checkable) checkableControls.value--
         if (frame) frameControls.value--
+        if (frame === 'native-details') nativeDetailsFrames.value--
         if (floating) floatingControls.value--
       }
     },
@@ -139,7 +147,9 @@
     </FieldFailureTooltip>
     <div
       v-if="
-        (binding.group || frameControls > 0 || !controls || customFeedback) &&
+        (customFeedback ||
+          (!nativeFrameDetails &&
+            (binding.group || frameControls > 0 || !controls))) &&
         (policy.showHelp ||
           (policy.issue && !deferredIssue && policy.failure !== 'show-tooltip'))
       "

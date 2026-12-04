@@ -14,10 +14,11 @@ export const fieldLayoutKey: InjectionKey<
   | {
       binding: ComputedRef<UiFieldViewBinding>
       frameLabel: ComputedRef<boolean>
+      nativeFrameDetails: ComputedRef<boolean>
       deferredIssue: ComputedRef<string | null>
       registerControl(
         floating: boolean,
-        frame?: boolean,
+        frame?: boolean | 'native-details',
         checkable?: boolean,
       ): () => void
     }
@@ -35,7 +36,7 @@ export function needsCustomFeedback(policy: {
 /** Integrated VInput controls own label and feedback for a single-value field. */
 export function useFieldPresentation(
   floating = true,
-  frame = false,
+  frame: boolean | 'native-details' = false,
   checkable = false,
 ) {
   const policy = useUiFieldStrategyContext()
@@ -89,6 +90,10 @@ export function useFieldPresentation(
       ? `${binding.value.id}-${!field?.deferredIssue.value && (policy ? policy.value.issue : binding.value.issue) ? 'issue' : 'help'}`
       : undefined,
   )
+  const nativeFrameDetails = computed(
+    () =>
+      frame === 'native-details' && field?.nativeFrameDetails.value === true,
+  )
   const requiredMarker = computed(() =>
     Boolean(
       binding.value?.requiredLabel &&
@@ -107,6 +112,7 @@ export function useFieldPresentation(
     field: binding,
     presentation,
     messageId,
+    nativeFrameDetails,
     requiredMarker,
     requiredPrefix,
   }

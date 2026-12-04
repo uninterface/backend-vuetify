@@ -61,6 +61,10 @@ test('Vuetify compound frames own one floating label while retaining field strat
       )
     }
     for (const name of ['compound', 'date', 'time', 'datetime']) ownsLabel(name)
+    const compoundHelp = () =>
+      section('compound').querySelector('[id$="-help"]')
+    assert.ok(compoundHelp()?.closest('.v-input__details'))
+    assert.equal(compoundHelp().textContent.trim(), 'Compound help')
     assert.equal(demo.field.dirty.value, false, 'initial baseline is unchanged')
     assert.ok(section('scalar').querySelector('.v-field-label--floating'))
     assert.ok(external('group'), 'ordinary groups retain their external label')
@@ -108,9 +112,8 @@ test('Vuetify compound frames own one floating label while retaining field strat
     await demo.tick()
     assert.ok(outer('compound').classList.contains('v-field--error'))
     assert.equal(
-      section('compound').querySelectorAll(
-        '.vuetify-field-feedback .text-error',
-      ).length,
+      section('compound').querySelectorAll('.v-input__details [id$="-issue"]')
+        .length,
       1,
     )
     assert.ok(!section('compound').textContent.includes('Compound help'))
@@ -125,8 +128,12 @@ test('Vuetify compound frames own one floating label while retaining field strat
     )
     demo.failure.value = 'none'
     await demo.tick()
-    assert.ok(!outer('compound').classList.contains('v-field--error'))
+    assert.ok(
+      outer('compound').classList.contains('v-field--error'),
+      'suppressing the error message retains the native invalid highlight',
+    )
     assert.ok(section('compound').textContent.includes('Compound help'))
+    assert.ok(compoundHelp()?.closest('.v-input__details'))
     assert.equal(part.getAttribute('aria-invalid'), 'true')
     demo.field.reset()
     await demo.tick()
@@ -140,9 +147,15 @@ test('Vuetify compound frames own one floating label while retaining field strat
       external('compound'),
       'multiple frames share one external group label',
     )
+    assert.ok(compoundHelp()?.closest('.vuetify-field-feedback'))
+    assert.equal(
+      section('compound').querySelectorAll('[id$="-help"]').length,
+      1,
+    )
     demo.split.value = false
     await demo.tick()
     ownsLabel('compound')
+    assert.ok(compoundHelp()?.closest('.v-input__details'))
     for (const mode of ['start', 'unrestricted', 'bounded']) {
       section('date').querySelector('[data-temporal-mode]').click()
       await demo.tick()
