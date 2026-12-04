@@ -34,7 +34,7 @@
   const menu = ref<InstanceType<typeof VMenu>>()
   const draft = shallowRef<unknown[]>([])
   const { setEngaged } = useUiControlFrameParticipant({
-    focus: async () => null,
+    focus: async () => false,
   })
   watch(open, setEngaged, { flush: 'sync' })
   const pickerLabel = computed(

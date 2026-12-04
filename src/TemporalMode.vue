@@ -29,7 +29,7 @@
     )
   defineExpose({ focus })
   const { setEngaged } = useUiControlFrameParticipant({
-    focus: async () => null,
+    focus: async () => false,
   })
   watch(open, setEngaged, { flush: 'sync' })
   watch(
