@@ -289,3 +289,11 @@ Default infinite loading/completion feedback is centered and subordinate to reco
 ## Progress bars
 
 Standalone and upload-hosted bars share `UiProgressBar.vue` and `progress.bar.v1`. Both measured and unknown progress use horizontal bars. See the [shared progress guide](progress.md) for this backend’s native mapping, precise range, semantic color and reduced-motion adaptations. The producer retains operation and announcement ownership.
+
+## Inline trees
+
+The tree adapter consumes the forwarded `search` attribute before it reaches VTreeview. Core supplies the visible hierarchy for selection and keyboard navigation. Ordinary root attributes and listeners continue to reach the tree surface.
+
+A successfully loaded empty root invokes the dedicated empty slot with Core's localized UiEmpty default or the authored replacement. It renders once outside the tree role, with no status role, live region or extra focus target. Root loading uses its own status node. Empty lazy branches display as leaves.
+
+The inline tree renders `VTreeview` with its native rows, disclosure and controlled opened keys. Core supplies the lazy children and caches successful empty results. The adapter uses the native title slot for named node content. In multiple selection, its selection strategy projects the shared cascade's checked and mixed states into `VTreeview`'s native checkboxes. The adapter handles checkbox input before Vuetify clears its local mixed state, since the shared cascade can leave a row mixed after activation. Single selection uses native activation. An ineligible branch keeps its disclosure while its checkbox is locked. In multiple selection, a click on its label requests disclosure through the shared row activation binding.

@@ -127,6 +127,13 @@ export const uiTestAdapter: UiTestAdapter = {
     }
   },
   checkbox: (control) => control,
+  treeCheckbox(row) {
+    const control = row.locator(
+      ':scope > .v-list-item__prepend .v-checkbox-btn input[type="checkbox"]',
+    )
+    return { control, target: control }
+  },
+  treeDisclosure: (row) => row.locator(':scope > .v-list-item__prepend button'),
   select(control) {
     return {
       kind: 'composite',

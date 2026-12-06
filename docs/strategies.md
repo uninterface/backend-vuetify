@@ -17,7 +17,7 @@ UiBadge maps all five steps to VChip x-small/small/default/large/x-large. It use
 
 | Controls | Native levels and mapping |
 |---|---|
-| UiTextInput, UiSelect, UiSegmentedSelect, UiCheckbox | -2 / -1 / 0 → compact / comfortable / default density |
+| UiTextInput, UiSelect, UiSegmentedSelect, UiCheckbox, UiTree | -2 / -1 / 0 → compact / comfortable / default density |
 | UiButton | -2 / -1 / 0 / 1 / 2 → x-small / small / default / large / x-large |
 
 Editor size changes occupied density rather than uniformly scaling text or checkbox artwork. Requests -2/-1 map to native compact/comfortable density; zero and positive requests map to default density. Native label and feedback typography stays unchanged by density. The adapter does not invent an enlarged native editor.

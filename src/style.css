@@ -3122,3 +3122,38 @@ body,
   .v-list-item__append:has(> .ui-nav-entry-end:empty) {
   display: none;
 }
+
+.vuetify-tree .ui-tree-content {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+.vuetify-tree .ui-tree-label {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.vuetify-tree .ui-tree-end {
+  flex: none;
+  margin-inline-start: auto;
+  text-align: end;
+  white-space: nowrap;
+}
+.vuetify-tree .ui-tree-end:empty {
+  display: none;
+}
+.vuetify-tree .ui-tree-icon {
+  flex: none;
+  align-self: center;
+}
+.vuetify-tree-selection-locked > .v-list-item__prepend .v-checkbox-btn {
+  opacity: var(--v-disabled-opacity);
+  pointer-events: none;
+}
+.vuetify-tree .ui-tree-status {
+  margin-block-end: 0.5em;
+}
