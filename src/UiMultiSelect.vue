@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { onDeactivated, shallowRef as zRef } from 'vue'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
@@ -170,7 +171,10 @@
         :menu-props="menuProps"
         v-combobox-target
         v-target-listeners
-        v-bind="{ ...surfaceAttributes(), ...presentation }"
+        v-bind="{
+          ...uiNativeAttributes(surfaceAttributes(), 'select'),
+          ...presentation,
+        }"
         :id="binding.id"
         :model-value="selection"
         return-object

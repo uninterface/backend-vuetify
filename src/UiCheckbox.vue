@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -52,7 +53,10 @@
       :density="controlSize"
       ref="checkbox"
       v-target-listeners
-      v-bind="{ ...surfaceAttributes(), ...presentation }"
+      v-bind="{
+        ...uiNativeAttributes(surfaceAttributes(), 'select'),
+        ...presentation,
+      }"
       :id="binding.id"
       :model-value="value === true"
       :indeterminate="value === 'indeterminate'"

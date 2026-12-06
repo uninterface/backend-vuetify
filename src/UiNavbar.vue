@@ -1,11 +1,14 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
   import { VSheet } from 'vuetify/components/VSheet'
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <VSheet
+    v-bind="uiNativeAttributes($attrs, 'root')"
     tag="nav"
     class="vuetify-navbar pa-4 ga-4"
   >

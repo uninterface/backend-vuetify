@@ -5,6 +5,10 @@
 This backend-owned reference records native mappings, support limits and integration decisions. Shared API semantics remain in @uninterface/uninterface; native component names and concrete appearance do not add business-side parameters. This documentation move adds no runtime support or browser acceptance evidence.
 ## Fields, controls and strategies
 
+UiButton forwards ordinary native button attributes and controls the element and form action. UiSelect and UiPaginatorSizeSelect hold VSelect to one supported choice with clearing disabled. Vuetify 4.2.5 assigns combobox roles and open state to both the wrapper and the focusable input. Both views retain the semantics on the focusable input. UiTextInput forwards native editor attributes and keeps the toolkit's clear affordance disabled.
+
+Checkbox, switch, multiple selection, disclosure and tree adapters choose the native state and interaction props from their shared bindings. Cards, navbars and upload surfaces forward ordinary DOM attributes to their native surfaces while the adapter supplies the element and presentation.
+
 Editor requests -2/-1/0 map to compact/comfortable/default density; positive requests retain default. Native typography does not scale with density. Ordinary beside requests generalize to show because native fields lack equivalent label columns; checkable control-aligned/separated are unsupported and resolve through adapt to flushed. Above/hidden and native integrated floating text/select labels are supported. Sole input-frame and segmented presenters can keep labels permanently raised; a sole input-frame presenter may do so within a grouped field. Checkable labels stay adjacent; group titles stay above options. Required annotations default to suffix; help replacement and below/tooltip failures are supported, while embedded approximates below.
 
 Compact layouts fit a direct standalone checkbox field to native selection-control height, preserving its hit area and feedback. This local accommodation respects query depth and does not reach through nested layouts or opaque content.
@@ -20,6 +24,8 @@ Tables use VDataTableServer's native multi-sort headers/icons/priority badges wi
 VPagination handles bounded jumps; size/jumper use native select/text fields at comfortable density to match navigation buttons. Footer order is size → info → paginator → jumper at logical end. Narrow rows preserve end alignment and use total-visible. This is a native-footer adaptation, not a claim that every detail matches an upstream mobile example. Context menus update the VMenu target tuple on viewport changes.
 
 ## Feedback and surfaces
+
+UiBadge disables VChip's inferred link behavior. Native pointer click listeners still receive the event on the passive badge root. UiEmpty places advisory `title` on the DOM root and takes its visible content and actions from slots. UiNotice keeps VAlert's content, announcement and dismissal under the Uninterface view's control.
 
 UiNotice default/filled/outline/soft map to tonal/flat/outlined/tonal. Custom uncolored notices omit native type; filled uses neutral surface-variant. Text-led actions hang native insets into notice space while preserving padded targets.
 

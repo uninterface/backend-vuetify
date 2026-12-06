@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { onDeactivated, shallowRef as zRef } from 'vue'
   import { useId } from 'vue'
   import {
@@ -12,8 +13,10 @@
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
+  import { vComboboxTarget } from './comboboxTarget'
   import { VSelect } from 'vuetify/components/VSelect'
   import type { UiPaginatorSizeSelectViewProps } from '@uninterface/uninterface/backend'
+  defineOptions({ inheritAttrs: false })
   defineProps<UiPaginatorSizeSelectViewProps>()
   const opened = zRef(false)
   onDeactivated(() => {
@@ -22,6 +25,8 @@
 </script>
 <template>
   <VSelect
+    v-combobox-target
+    v-bind="uiNativeAttributes($attrs, 'root')"
     v-model:menu="opened"
     :id="zId"
     :menu-props="{ attach: portal }"
@@ -35,6 +40,9 @@
     :item-props="(item) => ({ 'data-uninterface-key': String(item.value) })"
     :disabled="disabled"
     :aria-busy="pending"
+    :multiple="false"
+    :return-object="false"
+    :clearable="false"
     hide-details
     @update:model-value="(value) => select(Number(value))"
   />

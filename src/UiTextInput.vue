@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -46,7 +47,7 @@
     'replace-help',
   )
   function inputAttributes() {
-    const { role, ...attrs } = surfaceAttributes()
+    const { role, ...attrs } = uiNativeAttributes(surfaceAttributes(), 'input')
     // VTextField's role prop writes to both the wrapper and input. A forced
     // HTML attribute travels through Vuetify's native input attribute path.
     return role === 'spinbutton'
@@ -94,6 +95,7 @@
       :id="binding.id"
       :type="multiline ? undefined : type"
       :readonly="readonly"
+      :clearable="false"
       :model-value="value"
       :inputmode="inputmode"
       :autocomplete="autocomplete"

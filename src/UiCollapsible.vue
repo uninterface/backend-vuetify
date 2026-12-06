@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -18,9 +19,11 @@
         Array.isArray(value) && value.includes(props.panelId),
       )
   }
+  defineOptions({ inheritAttrs: false })
 </script>
 <template>
   <VExpansionPanels
+    v-bind="uiNativeAttributes($attrs, 'root')"
     :model-value="expanded ? [panelId] : []"
     multiple
     @update:model-value="request"

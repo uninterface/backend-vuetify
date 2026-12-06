@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import {
     useUiTreeView,
     useUiZView,
@@ -29,11 +30,6 @@
   } = useUiTreeView(() => props.binding)
   defineExpose({ focus })
   useUiZView()
-  function treeAttributes(attrs: Record<string, unknown>) {
-    // Core owns the visible hierarchy used for selection and keyboard movement.
-    const { search: _search, ...forwarded } = attrs
-    return forwarded
-  }
   interface Entry {
     value: string
     title: string
@@ -177,7 +173,7 @@
     </div>
     <VTreeview
       v-bind="{
-        ...treeAttributes($attrs),
+        ...uiNativeAttributes($attrs, 'root'),
         ...attributes,
         ...(density ? { density } : {}),
       }"

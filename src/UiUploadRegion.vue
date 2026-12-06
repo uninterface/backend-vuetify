@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -56,7 +57,7 @@
       "
       :disabled="binding.disabled"
       :error="invalid || !!issue"
-      v-bind="$attrs"
+      v-bind="uiNativeAttributes($attrs, 'root')"
       :id="binding.id"
       :label="presentation.label"
       :label-id="field ? `${field.id}-label` : undefined"

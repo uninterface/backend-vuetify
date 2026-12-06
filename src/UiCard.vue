@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -16,7 +17,7 @@
 <template>
   <VSheet
     ref="loadingHost"
-    v-bind="$attrs"
+    v-bind="uiNativeAttributes($attrs, 'root')"
     class="vuetify-card"
     :data-card-body="bodyLayout ? 'layout' : undefined"
     :data-card-top-end="$slots['top-end'] ? '' : undefined"

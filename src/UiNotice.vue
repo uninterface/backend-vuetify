@@ -1,8 +1,10 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
   import type { UiNoticeViewProps } from '@uninterface/uninterface/backend'
+  defineOptions({ inheritAttrs: false })
   defineProps<UiNoticeViewProps>()
   import { VAlert } from 'vuetify/components/VAlert'
 </script>
@@ -30,6 +32,7 @@
     :model-value="true"
     @update:model-value="onDismissRequest"
     :role="undefined"
+    v-bind="uiNativeAttributes($attrs, 'root')"
   >
     <template
       v-if="$slots.icon"

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { onDeactivated, shallowRef as zRef } from 'vue'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
@@ -17,7 +18,8 @@
   import { useTargetListeners } from './targetListeners'
   const { surfaceAttributes, directive: vTargetListeners } =
     useTargetListeners()
-  import { computed, nextTick, ref, watch, type Directive } from 'vue'
+  import { computed, ref, watch } from 'vue'
+  import { vComboboxTarget } from './comboboxTarget'
   import { VSelect } from 'vuetify/components/VSelect'
   import { selectEscape } from './selectEscape'
   import { VListItem, VListSubheader } from 'vuetify/components/VList'
@@ -26,32 +28,6 @@
     UiSelectViewSlots,
   } from '@uninterface/uninterface/backend'
   defineOptions({ inheritAttrs: false })
-  // Vuetify 4.2.5 copies its combobox role to both VField and the input.
-  // Keep accessibility and popup state on the actual focusable target only.
-  // Revisit this adapter workaround when upgrading the pinned toolkit.
-  function repairCombobox(root: HTMLElement) {
-    const input = root.querySelector<HTMLInputElement>('input[role="combobox"]')
-    if (!input) return
-    input.setAttribute('aria-haspopup', 'listbox')
-    for (const wrapper of root.querySelectorAll<HTMLElement>('.v-field')) {
-      for (const attribute of [
-        'role',
-        'aria-haspopup',
-        'aria-expanded',
-        'aria-controls',
-        'aria-owns',
-      ])
-        wrapper.removeAttribute(attribute)
-    }
-  }
-  const vComboboxTarget: Directive<HTMLElement> = {
-    mounted(root) {
-      void nextTick(() => repairCombobox(root))
-    },
-    updated(root) {
-      void nextTick(() => repairCombobox(root))
-    },
-  }
   const props = defineProps<UiSelectViewProps>()
   defineSlots<UiSelectViewSlots>()
   const invalidPresentation = useUiFieldFailure(() => props.binding)
@@ -164,7 +140,12 @@
         :menu-props="menuProps"
         v-combobox-target
         v-target-listeners
-        v-bind="{ ...surfaceAttributes(), ...presentation }"
+        v-bind="{
+          ...uiNativeAttributes(surfaceAttributes(), 'select'),
+          ...presentation,
+        }"
+        :multiple="false"
+        :clearable="false"
         :id="binding.id"
         :model-value="selection"
         return-object
