@@ -10,7 +10,6 @@
   import { computed } from 'vue'
   import { useUiResponsive } from '@uninterface/uninterface'
   import { VPagination } from 'vuetify/components/VPagination'
-  import { VIcon } from 'vuetify/components/VIcon'
   import { VBtn } from 'vuetify/components/VBtn'
   import type { UiPaginatorViewProps } from '@uninterface/uninterface/backend'
   const props = defineProps<UiPaginatorViewProps>()
@@ -32,6 +31,36 @@
       props.page <= props.pageCount &&
       props.canJump,
   )
+  const relativeControls = computed(() =>
+    numbered.value
+      ? []
+      : ([
+          {
+            slot: 'first',
+            label: props.firstLabel,
+            enabled: props.canFirst,
+            run: props.first,
+          },
+          {
+            slot: 'prev',
+            label: props.previousLabel,
+            enabled: props.canPrevious,
+            run: props.previous,
+          },
+          {
+            slot: 'next',
+            label: props.nextLabel,
+            enabled: props.canNext,
+            run: props.next,
+          },
+          {
+            slot: 'last',
+            label: props.lastLabel,
+            enabled: props.canLast,
+            run: props.last,
+          },
+        ] as const),
+  )
 </script>
 <template>
   <nav
@@ -41,13 +70,12 @@
     :aria-busy="pending"
   >
     <VPagination
-      v-if="numbered"
       show-first-last-page
       tag="div"
       role="group"
       :aria-label="label"
-      :model-value="page"
-      :length="pageCount"
+      :model-value="numbered ? page : undefined"
+      :length="numbered ? pageCount : 0"
       :total-visible="
         compact
           ? Math.max(
@@ -57,79 +85,28 @@
           : 5
       "
       :disabled="pending"
-      @update:model-value="goTo"
-    />
-    <template v-else>
-      <VBtn
-        size="large"
-        :icon="compact"
-        type="button"
-        :disabled="!canFirst"
-        :aria-label="firstLabel"
-        @click="first"
+      @update:model-value="numbered && goTo($event)"
+    >
+      <template
+        v-for="control in relativeControls"
+        :key="control.slot"
+        #[control.slot]="{ icon }"
       >
-        <VIcon
-          v-if="compact"
-          class="vuetify-paginator-direction"
-          aria-hidden="true"
-          icon="$first"
+        <span
+          v-if="control.slot === 'next' && pageLabel"
+          :aria-label="pageLabel"
+        >
+          {{ compact ? page : pageLabel }}
+        </span>
+        <VBtn
+          type="button"
+          variant="text"
+          :icon="icon"
+          :disabled="!control.enabled"
+          :aria-label="control.label"
+          @click="control.run"
         />
-        <template v-else>{{ firstLabel }}</template>
-      </VBtn>
-      <VBtn
-        size="large"
-        :icon="compact"
-        type="button"
-        :disabled="!canPrevious"
-        :aria-label="previousLabel"
-        @click="previous"
-      >
-        <VIcon
-          v-if="compact"
-          class="vuetify-paginator-direction"
-          aria-hidden="true"
-          icon="$prev"
-        />
-        <template v-else>{{ previousLabel }}</template>
-      </VBtn>
-      <span
-        v-if="pageLabel"
-        :aria-label="pageLabel"
-      >
-        {{ compact ? page : pageLabel }}
-      </span>
-      <VBtn
-        size="large"
-        :icon="compact"
-        type="button"
-        :disabled="!canNext"
-        :aria-label="nextLabel"
-        @click="next"
-      >
-        <VIcon
-          v-if="compact"
-          class="vuetify-paginator-direction"
-          aria-hidden="true"
-          icon="$next"
-        />
-        <template v-else>{{ nextLabel }}</template>
-      </VBtn>
-      <VBtn
-        size="large"
-        :icon="compact"
-        type="button"
-        :disabled="!canLast"
-        :aria-label="lastLabel"
-        @click="last"
-      >
-        <VIcon
-          v-if="compact"
-          class="vuetify-paginator-direction"
-          aria-hidden="true"
-          icon="$last"
-        />
-        <template v-else>{{ lastLabel }}</template>
-      </VBtn>
-    </template>
+      </template>
+    </VPagination>
   </nav>
 </template>

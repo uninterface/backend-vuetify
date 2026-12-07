@@ -2487,13 +2487,6 @@ body,
   flex-wrap: nowrap;
   gap: 0.25rem;
 }
-.vuetify-paginator-direction {
-  display: inline-block;
-}
-.vuetify-paginator-direction:dir(rtl) {
-  transform: scaleX(-1);
-}
-
 /* Five visible digit cells; native padding/borders are additional, never maxlength. */
 .vuetify-paginator-jumper input {
   box-sizing: content-box;

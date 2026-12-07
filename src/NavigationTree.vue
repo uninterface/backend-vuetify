@@ -14,7 +14,6 @@
   const emit = defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   // One native list owns all nested groups, including groups revealed lazily.
   // Core still owns expansion; the native opened model mirrors the whole tree.
@@ -59,7 +58,6 @@
       :label="label"
       @activate="emit('activate', $event)"
       @expand="(key, open) => emit('expand', key, open)"
-      @retry="emit('retry', $event)"
     >
       <template #entry="scope">
         <slot

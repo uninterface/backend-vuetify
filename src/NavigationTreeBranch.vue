@@ -29,7 +29,6 @@
   const emit = defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   const id = useId()
   const entryEnd = useUiNavEntryEnd()
@@ -99,7 +98,6 @@
         group
         @activate="emit('activate', $event)"
         @expand="(key, open) => emit('expand', key, open)"
-        @retry="emit('retry', $event)"
       >
         <template #entry="scope">
           <slot
@@ -171,7 +169,6 @@
         :parent-key="node.entry.key"
         @activate="emit('activate', $event)"
         @expand="(key, open) => emit('expand', key, open)"
-        @retry="emit('retry', $event)"
       >
         <template #entry="scope">
           <slot
@@ -255,14 +252,8 @@
   </template>
   <div
     v-if="status?.message"
-    role="status"
+    :role="status.failed ? undefined : 'status'"
   >
     {{ status.message }}
-    <VBtn
-      v-if="status.failed"
-      @click="emit('retry', parentKey)"
-    >
-      {{ status.retryLabel }}
-    </VBtn>
   </div>
 </template>

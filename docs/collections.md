@@ -1,6 +1,6 @@
 # Collection presentation
 
-UiList, UiTable and UiPaginator implement `list.view.v1`, `table.view.v1` and `paginator.view.v1`. UiTableColumn is a logical core declaration. The application owns the shared list session and explicitly loads/disposes it. Views never load on mounting or reprocess accepted source rows.
+UiList, UiTable and UiPaginator implement `list.view.v2`, `table.view.v2` and `paginator.view.v1`. UiTableColumn is a logical core declaration. The application owns the shared list session and explicitly loads/disposes it. Views never load on mounting or reprocess accepted source rows.
 
 VDataTableServer supplies native sorting headers around a controlled body of accepted rows; VCheckboxBtn, VNumberInput and VSelect supply other controls. No native row slicing or listbox row activation is introduced.
 
@@ -18,7 +18,7 @@ UiPaginatorSizeSelect and UiPaginatorJumper are independent static backend views
 
 Normal pagination buttons, size selection and jumper inputs have the same or similar control-surface height. Labels sit inline rather than adding a label row; default tooltip feedback does not enlarge the row; explicitly selected below feedback may extend it. Native size/density settings are preferred, with backend-owned adaptation and no shared fixed pixel height. DOM checks establish naming/state and request behavior; browser geometry and assistive-technology acceptance remain separate.
 
-Vuetify uses VPagination with first/last enabled and standalone VSelect/VTextField. Comfortable field density matches ordinary native pagination button height; fallback buttons use native large size. Native locale, icons and responsive page adaptation remain active.
+Vuetify uses VPagination with first/last enabled and standalone VSelect/VTextField. Comfortable field density matches ordinary native pagination button height. Without a numbered page window, VPagination renders an empty page window with directional slots using its native icons and text-variant icon buttons. The source determines which directions are enabled. Native locale and responsive page adaptation remain active.
 
 
 ## Height and scrolling
@@ -30,7 +30,7 @@ DOM verification covers mode changes and native configuration; browser acceptanc
 
 ## Shared collection presentation
 
-UiCollectionView implements collection.view.v1 through UiTable for tables and a native card/list composition for cards-full-width/cards-grid. Field declarations and UiCollectionButton actions are shared. Selection checkboxes live inside UiCard headers; selected cards use the backend primary theme token for an inset outline, independent of keyboard focus. Native controls and application-owned theme customization still apply. Header/leading/media/overlay groups, labeled details and action footers are backend-owned; business declarations need no backend styles. Card-grid/full-width changes retain card identity. See the core collection-view guide for placement ordering, empty-output limits and editor lifetime; real-browser geometry acceptance remains separate from DOM verification.
+UiCollectionView implements collection.view.v2 through UiTable for tables and a native card/list composition for cards-full-width/cards-grid. Field declarations and UiCollectionButton actions are shared. Selection checkboxes live inside UiCard headers; selected cards use the backend primary theme token for an inset outline, independent of keyboard focus. Native controls and application-owned theme customization still apply. Header/leading/media/overlay groups, labeled details and action footers are backend-owned; business declarations need no backend styles. Card-grid/full-width changes retain card identity. See the core collection-view guide for placement ordering, empty-output limits and editor lifetime; real-browser geometry acceptance remains separate from DOM verification.
 
 ## Empty presentation
 
@@ -38,7 +38,7 @@ UiEmpty implements `empty.v1` using VEmptyState (text/media/actions slots). It s
 
 ## Read failure placement
 
-Core supplies default UiNotice error content with a Retry action; custom error slots remain supported. This backend hosts initial failures in the data area, replacement failures above retained data outside its scrollport, and append failures after existing items. Bounded allocation reserves space for the replacement notice and gives the remaining height to the rows. The controlled table body uses a spanning row for initial failure; append recovery follows the table within the collection scrollport. The collection owns one status announcement; the default notice does not announce again or offer dismissal. Recovery focus is coordinated through the actual table/list target. Verify narrow/RTL wrapping and fixed-header scrolling in a browser as well as DOM/control behavior.
+Failed initial and replacement reads use the ordinary collection empty area. Core supplies the error cause and hides rows and counts until the next read. The controlled VDataTableServer body uses a spanning row for the empty state and scrolls bounded continuation with the data. A failed append keeps accepted rows and scroll position. The continuation position shows the localized failure message or the application’s `#infinity-error` content. Authored recovery actions use the guarded retry provided to that slot. Verify bounded placement and focus recovery with the application’s chosen action.
 
 ## Header sorting
 

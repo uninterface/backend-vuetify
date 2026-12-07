@@ -50,3 +50,16 @@ test('collection footer bounds its page window alongside the other controls', as
   await expect(paginator.locator('.v-pagination__first')).toBeVisible()
   await expect(paginator.locator('.v-pagination__last')).toBeVisible()
 })
+
+test('the native page-size popup retains single selection', async ({
+  page,
+}) => {
+  await openFixture(page)
+  await page
+    .getByTestId('paginator-footer')
+    .getByRole('combobox')
+    .press('ArrowDown')
+  const listbox = page.getByRole('listbox')
+  await expect(listbox).toHaveCount(1)
+  await expect(listbox).not.toHaveAttribute('aria-multiselectable', 'true')
+})

@@ -118,13 +118,6 @@
   }))
   function keydown(event: KeyboardEvent) {
     dismiss(event)
-    if (
-      ['ArrowDown', 'ArrowUp', 'Home', 'End', 'Enter', 'F4'].includes(
-        event.key,
-      ) ||
-      (event.key.length === 1 && !event.ctrlKey && !event.metaKey)
-    )
-      requestLoad()
   }
   function update(value: unknown) {
     if (!Array.isArray(value) || props.binding.disabled || !props.available)
@@ -156,10 +149,7 @@
 </script>
 <template>
   <VLocaleProvider :rtl="direction === 'rtl'">
-    <div
-      @pointerdown.capture="requestLoad"
-      @keydown.capture="keydown"
-    >
+    <div @keydown.capture="keydown">
       <VSelect
         :density="controlSize"
         :class="{
@@ -205,6 +195,7 @@
           <VListItem
             :title="status.message"
             role="status"
+            :aria-live="status.state === 'error' ? 'off' : undefined"
           />
         </template>
         <template #message="{ message }">
@@ -267,6 +258,7 @@
         :data-uninterface-source-state="status.state"
         class="vuetify-sr-only vuetify-select-status"
         role="status"
+        :aria-live="status.state === 'error' ? 'off' : undefined"
       >
         {{ status.message }}
       </span>

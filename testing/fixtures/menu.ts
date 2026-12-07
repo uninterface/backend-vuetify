@@ -21,7 +21,6 @@ export async function mountMenu() {
     pending: pending.value,
     failed: false,
     message: pending.value ? 'Loading' : '',
-    retryLabel: 'Retry',
   })
   const entries = (): UiEntryViewNode[] => [
     { entry: { key: 'refresh', label: 'Refresh' } },
@@ -47,7 +46,6 @@ export async function mountMenu() {
                 pending: false,
                 failed: false,
                 message: '',
-                retryLabel: 'Retry',
               },
               label: 'Commands',
               onExpand: (_key: string, open: boolean) => {

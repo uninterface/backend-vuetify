@@ -78,6 +78,7 @@
       <VListItem
         v-if="message"
         role="status"
+        :aria-live="status === 'error' ? 'off' : undefined"
       >
         <template #title>
           <small v-if="results.length">{{ message }}</small>

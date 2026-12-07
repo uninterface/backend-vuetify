@@ -52,17 +52,10 @@
     </VBreadcrumbs>
     <div
       v-if="status?.message"
-      role="status"
+      :role="status.failed ? undefined : 'status'"
       :aria-busy="status.pending || undefined"
     >
       {{ status.message }}
-      <VBtn
-        variant="text"
-        v-if="status.failed"
-        @click="retry?.()"
-      >
-        {{ status.retryLabel }}
-      </VBtn>
     </div>
   </nav>
 </template>

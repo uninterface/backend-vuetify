@@ -80,6 +80,8 @@ UiPreviewRegion uses readonly VInput and VField with the native default filled p
 
 UiUploadRegion now shares the filled field surface used by ordinary Vuetify controls and UiPreviewRegion throughout ready, busy, recovery and occupied states. The full VField is the named drop boundary, including the label area; labels come from UiField and remain strategy-aware. Label clicks focus the available chooser/action without opening a file picker. Independent actions bypass native single-editor click handling. Disabled drops still prevent navigation, and acquisition locks remain independent of Cancel/Remove availability. The 16rem inline / 8rem block minimum and 8/10/16rem presets are unchanged; no internal scrolling is introduced. Focused upload DOM checks cover the native frame, integrated label, label focus and existing guarded workflow.
 
+The adapter maps an answered `uiControlSize` request targeting `upload-region` to the native field density. It uses `compact` for `-2`, `comfortable` for `-1`, and `default` for `0`, `1` and `2`. With no answer, the field uses the native density default.
+
 
 
 ### Transfer failure and retry presentation

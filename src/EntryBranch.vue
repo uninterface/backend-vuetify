@@ -29,7 +29,6 @@
   defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   defineSlots<{
     entry(props: {
@@ -155,7 +154,6 @@
           group
           @activate="$emit('activate', $event)"
           @expand="(key, open) => $emit('expand', key, open)"
-          @retry="$emit('retry', $event)"
         >
           <template #entry="scope">
             <slot
@@ -358,7 +356,6 @@
             :parent-key="node.entry.key"
             @activate="$emit('activate', $event)"
             @expand="(key, open) => $emit('expand', key, open)"
-            @retry="$emit('retry', $event)"
           >
             <template #entry="scope">
               <slot
@@ -381,18 +378,9 @@
       :role="navigation ? undefined : 'none'"
       class="vuetify-entry-status"
     >
-      <span role="status">{{ status.message }}</span>
-      <VBtn
-        v-if="status.failed"
-        type="button"
-        color="primary"
-        variant="text"
-        :role="navigation ? undefined : 'menuitem'"
-        :tabindex="undefined"
-        @click="$emit('retry', parentKey)"
-      >
-        {{ status.retryLabel }}
-      </VBtn>
+      <span :role="status.failed ? undefined : 'status'">
+        {{ status.message }}
+      </span>
     </li>
   </component>
 </template>
