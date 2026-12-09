@@ -1,6 +1,49 @@
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto@5.3.0/wght.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/roboto@5.3.0/wght-italic.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-sc@5.3.1/wght.css');
-@import url('https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-sans-tc@5.3.1/wght.css');
+/* Generated typography. Language boundaries reset to the profile defaults.
+   More specific language ranges follow broader ranges in CSS source order.
+   https://www.w3.org/TR/selectors-4/#the-lang-pseudo
+   https://www.w3.org/TR/css-cascade-5/#cascade-sort */
 
-@import './font-family.css';
+:root,
+[lang] {
+  --uninterface-font-set-family: Roboto, sans-serif;
+}
+
+:is(:root, [lang]):lang(ja) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK JP", sans-serif;
+}
+
+:is(:root, [lang]):lang(ko) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK KR", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-hans) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK SC", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-cn) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK SC", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-sg) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK SC", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-hant) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK TC", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-tw) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK TC", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-mo) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK TC", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-hk) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK HK", sans-serif;
+}
+
+:is(:root, [lang]):lang(zh-hant-hk) {
+  --uninterface-font-set-family: Roboto, "Noto Sans CJK HK", sans-serif;
+}
