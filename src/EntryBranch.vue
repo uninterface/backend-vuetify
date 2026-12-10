@@ -48,6 +48,14 @@
   const rail = computed(
     () => props.presentation === 'icon-popup' && props.parentKey === undefined,
   )
+  // Match the persistent tree's native density across vertical root modes.
+  const verticalRoot = computed(
+    () =>
+      props.navigation &&
+      !horizontal.value &&
+      props.parentKey === undefined &&
+      !props.group,
+  )
   const subtitleSlot: string = 'subtitle'
   const copySlot = computed(() => (horizontal.value ? 'default' : 'title'))
   // Groups share their popup's columns; submenu popups start a fresh scope.
@@ -88,18 +96,15 @@
     tag="ul"
     :nav="navigation && parentKey === undefined && !horizontal"
     :slim="navigation && parentKey === undefined && !horizontal"
-    :density="
-      navigation && parentKey === undefined && !horizontal
-        ? 'comfortable'
-        : undefined
-    "
+    :density="verticalRoot ? 'compact' : undefined"
+    :lines="verticalRoot ? false : undefined"
     @keydown="
       (event: KeyboardEvent) => {
         if (event.defaultPrevented) event.stopPropagation()
       }
     "
     class="vuetify-entry-list"
-    :class="{ 'vuetify-navigation-rail': rail }"
+    :class="{ 'vuetify-navigation-rail': rail && !group }"
     :role="navigation ? undefined : group ? 'group' : 'menu'"
     :aria-label="label"
     :aria-busy="status?.pending || undefined"
@@ -393,11 +398,5 @@
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
-  }
-</style>
-
-<style scoped>
-  .vuetify-navigation-rail {
-    inline-size: max-content;
   }
 </style>

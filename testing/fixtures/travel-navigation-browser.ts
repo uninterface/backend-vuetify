@@ -8,4 +8,4 @@ const params = new URLSearchParams(location.search)
 document.documentElement.dir = params.get('dir') === 'rtl' ? 'rtl' : 'ltr'
 const mode = params.get('mode') ?? 'horizontal'
 if (params.has('links')) void mountNavigation()
-else void mountTravel(mode as UiNavMenuPresentation)
+else void mountTravel(mode as UiNavMenuPresentation, params.has('geometry'))

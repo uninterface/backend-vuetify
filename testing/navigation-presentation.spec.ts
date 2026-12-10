@@ -75,6 +75,20 @@ for (const mode of ['vertical-tree', 'vertical-popup', 'icon-popup']) {
       expect(Math.abs(geometry.gap - geometry.nativeGap)).toBeLessThanOrEqual(1)
     }
     await equalWidths(['overview', 'destinations', 'travelJournal'])
+    for (const key of ['overview', 'destinations', 'essentials']) {
+      const rootGeometry = await entry(key).evaluate((row) => {
+        const bounds = row.getBoundingClientRect()
+        const icon = row.querySelector('[data-icon]')!.getBoundingClientRect()
+        return {
+          height: bounds.height,
+          iconHeight: icon.height,
+          iconCenter: icon.top + icon.height / 2 - bounds.top,
+        }
+      })
+      expect(Math.abs(rootGeometry.height - 32)).toBeLessThanOrEqual(1)
+      expect(rootGeometry.iconHeight).toBeCloseTo(24, 0)
+      expect(Math.abs(rootGeometry.iconCenter - 16)).toBeLessThanOrEqual(1)
+    }
     if (mode === 'icon-popup') {
       for (const key of ['overview', 'destinations']) {
         const centerError = await entry(key).evaluate((row) => {
@@ -141,5 +155,65 @@ for (const mode of ['vertical-tree', 'vertical-popup', 'icon-popup']) {
     await expect(
       page.getByTestId('navigation-content').getByRole('heading', { level: 3 }),
     ).toHaveText('Singapore')
+  })
+}
+
+for (const dir of ['ltr', 'rtl']) {
+  test(`vertical navigation follows the rail width in ${dir.toUpperCase()}`, async ({
+    page,
+  }) => {
+    await openFixture(page, { dir, mode: 'icon-popup', geometry: '1' })
+    const surface = page.locator('[data-navigation-mode]')
+    const rootFontSize = await page
+      .locator('html')
+      .evaluate((html) => parseFloat(getComputedStyle(html).fontSize))
+    const modes = ['icon-popup', 'vertical-tree', 'vertical-popup'] as const
+    const keys = ['overview', 'destinations', 'essentials']
+
+    for (const { label, width } of [
+      { label: undefined, width: 4 * rootFontSize },
+      { label: 'Rail width 40px', width: 40 },
+      { label: 'Rail width 5rem', width: 5 * rootFontSize },
+    ]) {
+      if (label) await page.getByRole('button', { name: label }).click()
+      for (const mode of modes) {
+        await page.getByRole('button', { name: mode, exact: true }).click()
+        await expect(surface).toHaveAttribute('data-navigation-mode', mode)
+        await waitForPresentation(surface)
+        const rows = await surface
+          .locator(keys.map((key) => `[data-entry-key="${key}"]`).join(', '))
+          .evaluateAll((entries) =>
+            entries.map((entry) => {
+              const menu = entry.closest('[data-navigation-mode]')!
+              const bounds = menu.getBoundingClientRect()
+              const row = entry.getBoundingClientRect()
+              const icon = entry
+                .querySelector('[data-icon]')!
+                .getBoundingClientRect()
+              const center = icon.left + icon.width / 2
+              return {
+                direction: getComputedStyle(entry).direction,
+                inlineCenter:
+                  getComputedStyle(menu).direction === 'rtl'
+                    ? bounds.right - center
+                    : center - bounds.left,
+                rowWidth: row.width,
+                rowCenterError: Math.abs(center - (row.left + row.width / 2)),
+                iconWidth: icon.width,
+              }
+            }),
+          )
+        expect(rows).toHaveLength(keys.length)
+        for (const row of rows) {
+          expect(row.direction).toBe(dir)
+          expect(Math.abs(row.inlineCenter - width / 2)).toBeLessThanOrEqual(1)
+          expect(row.iconWidth).toBeCloseTo(24, 0)
+          if (mode === 'icon-popup') {
+            expect(row.rowWidth).toBeCloseTo(width, 0)
+            expect(row.rowCenterError).toBeLessThanOrEqual(1)
+          }
+        }
+      }
+    }
   })
 }

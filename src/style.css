@@ -1072,6 +1072,10 @@ body,
 
 /* Root navigation owns its edge unless an explicit navigation region adopts it. */
 .vuetify-navigation-surface {
+  --vuetify-navigation-rail-width: var(
+    --uninterface-measure-navigation-rail-inline-size,
+    4rem
+  );
   box-sizing: border-box;
   min-inline-size: 0;
   max-inline-size: 100%;
@@ -1138,12 +1142,28 @@ body,
     animation-duration: 0s !important;
   }
 }
-.vuetify-navigation-surface .vuetify-navigation-rail {
-  inline-size: 56px;
+.vuetify-navigation-surface > .vuetify-navigation-rail {
+  box-sizing: border-box;
+  inline-size: var(--vuetify-navigation-rail-width);
+  max-inline-size: 100%;
+  padding-inline: 0;
 }
 .vuetify-navigation-surface .vuetify-entry-item-rail {
   grid-template-columns: max-content 0;
-  justify-content: start;
+  justify-content: center;
+  padding-inline: 0;
+}
+/* Offset the native 8px nav inset and half the native icon box. Apply the
+   same offset down the tree so Vuetify's relative indentation stays intact. */
+.vuetify-navigation-tree .v-list-item__prepend > .vuetify-entry-icon,
+.vuetify-navigation-surface[data-navigation-mode='vertical-popup']
+  > .v-list--nav
+  .v-list-item__prepend
+  > .vuetify-entry-icon {
+  margin-inline-start: max(
+    -8px,
+    calc(var(--vuetify-navigation-rail-width) / 2 - 8px - 0.5em)
+  );
 }
 .vuetify-entry-item-rail > .v-list-item__prepend > .vuetify-entry-icon {
   font-size: var(--uninterface-measure-navigation-rail-icon-size, 1.5em);
