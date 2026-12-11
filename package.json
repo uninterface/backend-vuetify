@@ -1,6 +1,6 @@
 {
   "name": "@uninterface/backend-vuetify",
-  "version": "4.2.1-dev",
+  "version": "4.2.2-dev",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -140,8 +140,8 @@
     "test:browser": "playwright test --config testing/playwright.config.ts"
   },
   "peerDependencies": {
-    "@uninterface/testing": "^0.2.0-dev",
-    "@uninterface/uninterface": "^0.2.0-dev",
+    "@uninterface/testing": "^0.3.0-dev",
+    "@uninterface/uninterface": "^0.3.0-dev",
     "vue": "^3.5.18"
   },
   "peerDependenciesMeta": {
