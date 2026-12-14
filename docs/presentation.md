@@ -44,6 +44,10 @@ input behavior.
 
 ### Buttons
 
+`UiButtonGroup` uses VBtnGroup with divided edges. Supply a localized `aria-label` for the group. Its buttons keep independent focus, loading and activation. Both orientations support mixed actions and toggles. The group owns button widths and scrolls locally if its contents exceed the available width.
+
+`UiToggleButton` uses VBtn with `active` and `activeColor`. Text and tonal treatments distinguish resting and pressed states. Independent toggles do not create a VBtnToggle selection group. Read-only indicators keep their state visible and skip Tab navigation.
+
 Filled, outline, soft, and text map to native flat, outlined, tonal, and text. Neutral uses
 an outlined button with a neutral resting surface. Explicitly sized icons can grow the
 button and keep their space under the loader. Danger maps to native error.

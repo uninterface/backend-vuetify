@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { UiButtonHost } from '@uninterface/uninterface/backend'
   import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
@@ -46,7 +47,9 @@
   })
 </script>
 <template>
-  <span
+  <UiButtonHost
+    :status="loading ? loadingLabel : ''"
+    status-class="vuetify-sr-only vuetify-button-status"
     class="vuetify-button-host"
     :data-ui-button-width="buttonWidth()"
     :data-ui-control-frame="frame?.owner"
@@ -155,12 +158,5 @@
       length="55%"
       aria-hidden="true"
     />
-    <span
-      class="vuetify-sr-only vuetify-button-status"
-      role="status"
-      aria-live="polite"
-    >
-      {{ loading ? loadingLabel : '' }}
-    </span>
-  </span>
+  </UiButtonHost>
 </template>

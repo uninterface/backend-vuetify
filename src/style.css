@@ -3201,3 +3201,29 @@ body,
 .vuetify-tree .ui-tree-status {
   margin-block-end: 0.5em;
 }
+
+/* A display-only toggle keeps its native state colors without hover feedback. */
+.vuetify-toggle-button[data-ui-readonly] {
+  pointer-events: none;
+}
+
+/* Keep joined buttons together with local scrolling at narrow widths. */
+.vuetify-button-group {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.vuetify-button-group > .v-btn-group {
+  max-width: none;
+  overflow: visible;
+  vertical-align: top;
+}
+.vuetify-button-group > .v-btn-group--vertical > .v-btn {
+  width: auto;
+}
+.vuetify-button-group .v-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}
