@@ -27,7 +27,11 @@ export async function mountTravel(
       label: 'Destinations',
       icon,
       children: [
-        { key: 'allDestinations', label: 'All destinations' },
+        {
+          key: 'allDestinations',
+          label: 'All destinations',
+          description: 'Browse by region',
+        },
         {
           key: 'europe',
           kind: 'submenu',
@@ -64,11 +68,16 @@ export async function mountTravel(
       children: [{ key: 'outdoors', label: 'Outdoors' }],
     },
     { key: 'travelJournal', label: 'Travel journal' },
+    { key: 'saved', label: 'Saved trips', disabled: true },
     {
       kind: 'group',
       key: 'resources',
       label: 'Resources',
-      entries: [{ key: 'essentials', label: 'Essentials', icon }],
+      entries: [
+        { key: 'essentials', label: 'Essentials', icon },
+        { key: 'guide', label: 'Travel guide', href: '#guide' },
+        { key: 'map', label: 'Map', href: '#map', disabled: true },
+      ],
     },
   ])
   const navigation = createUiNavigationControl(entries, {

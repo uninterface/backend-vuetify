@@ -39,6 +39,55 @@ test('navbar submenu uses native links without prose bullets or underlines', asy
   await expect(trigger).toHaveAttribute('aria-expanded', 'false')
 })
 
+test('persistent navigation keeps buttons and links inside list items', async ({
+  page,
+}) => {
+  await openFixture(page, { mode: 'vertical-tree' })
+  const list = page.getByRole('list', { name: 'Travel navigation' })
+  const items = list.getByRole('listitem')
+  const button = (name: string) =>
+    items.getByRole('button', { name, exact: true })
+  const overview = button('Overview')
+  const destinations = button('Destinations')
+  await expect(overview).toHaveAttribute('aria-current', 'page')
+  await expect(overview).toHaveJSProperty('tagName', 'BUTTON')
+  await overview.press('ArrowDown')
+  await expect(destinations).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(destinations).toHaveAttribute('aria-expanded', 'true')
+  const child = list
+    .getByRole('list')
+    .getByRole('listitem')
+    .getByRole('button', { name: 'All destinations' })
+  await expect(child).toHaveAccessibleDescription('Browse by region')
+  await page.keyboard.press('ArrowDown')
+  await expect(child).toBeFocused()
+  await page.keyboard.press('Space')
+  await expect(child).toHaveAttribute('aria-current', 'page')
+  await expect(overview).not.toHaveAttribute('aria-current')
+  await expect(page.getByRole('heading')).toHaveText('All destinations')
+
+  const journal = button('Travel journal')
+  const saved = button('Saved trips')
+  await expect(saved).toBeDisabled()
+  await journal.press('ArrowDown')
+  await expect(button('Essentials')).toBeFocused()
+  await page.keyboard.press('ArrowDown')
+  const guide = items.getByRole('link', { name: 'Travel guide' })
+  await expect(guide).toBeFocused()
+  await expect(guide).toHaveJSProperty('tagName', 'A')
+  await expect(guide).toHaveAttribute('href', '#guide')
+  const map = items.getByRole('link', { name: 'Map' })
+  await expect(map).toBeDisabled()
+  await expect(map).not.toHaveAttribute('href')
+  await page.keyboard.press('Enter')
+  await expect(guide).toHaveAttribute('aria-current', 'page')
+  await page.keyboard.press('Home')
+  await expect(overview).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(overview).toHaveAttribute('aria-current', 'page')
+})
+
 for (const mode of ['vertical-tree', 'vertical-popup', 'icon-popup']) {
   test(`navigation row geometry in ${mode}`, async ({ page }) => {
     await openFixture(page, { mode })
@@ -113,6 +162,15 @@ for (const mode of ['vertical-tree', 'vertical-popup', 'icon-popup']) {
     await equalWidths(['japan', 'singapore', 'thailand'])
     await spacing('singapore')
     if (mode === 'vertical-tree') {
+      for (const [before, after] of [
+        ['travelJournal', 'saved'],
+        ['asia', 'japan'],
+        ['japan', 'singapore'],
+      ] as const) {
+        const previous = (await entry(before).boundingBox())!
+        const next = (await entry(after).boundingBox())!
+        expect(next.y - previous.y - previous.height).toBeCloseTo(4, 0)
+      }
       const rows = await Promise.all(
         ['destinations', 'asia', 'singapore'].map((key) =>
           entry(key).evaluate((row) => {

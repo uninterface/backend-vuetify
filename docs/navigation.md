@@ -5,6 +5,12 @@ VListGroup branches and VMenu flyouts. Tree, labeled flyout and icon rail roots
 share compact density. Persistent trees use native nested indentation, with the child
 icon column aligned with the parent label column.
 
+In `vertical-tree`, each destination sits inside a list item. Key-only
+destinations are buttons and enabled destinations with an `href` are links.
+Arrow keys move focus between available rows. Enter activates the focused
+destination, and Space also activates buttons. The confirmed destination
+has `aria-current="page"`.
+
 For navigation modes, the `end` slot and current-location behavior, see
 `docs/guides/navigation-menus.md` in the installed Core package.
 

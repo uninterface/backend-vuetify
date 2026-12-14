@@ -199,6 +199,12 @@ body {
 .vuetify-entry-item.v-list-item {
   width: 100%;
 }
+/* Vuetify 4.2.5 spaces direct VListItem siblings and the first nested
+   row. The semantic list wrappers interrupt those child selectors. */
+.vuetify-navigation-leaf:not(:first-child),
+.vuetify-navigation-tree .v-list-group__items > [role='list'] {
+  margin-block-start: 4px;
+}
 .vuetify-entry-item-rail > .v-list-item__content {
   /* Native drawer rails remove the content minimum too. This rail is a list
      with floating descendants, so apply that adaptation to its root items. */
