@@ -37,7 +37,7 @@
     :items="options"
     item-title="label"
     item-value="value"
-    :item-props="(item) => ({ 'data-uninterface-key': String(item.value) })"
+    :item-props="(item) => ({ 'data-ui-option-key': String(item.value) })"
     :disabled="disabled"
     :aria-busy="pending"
     :multiple="false"

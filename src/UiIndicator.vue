@@ -19,7 +19,6 @@
     v-if="placement || marker"
     class="v-badge v-badge--inline indicator"
     :class="{ 'v-badge--dot': marker?.kind === 'dot' }"
-    data-ui-indicator
     :data-placement="placement"
   >
     <slot name="host" />

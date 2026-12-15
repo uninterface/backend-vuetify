@@ -187,7 +187,7 @@ test('Vuetify segmented fields integrate floating labels, native field states an
       if (external()) {
         assert.equal(
           external().htmlFor,
-          host.querySelector('[data-uninterface-segmented-select]').id,
+          host.querySelector('[data-ui-segmented-select]').id,
         )
         external().click()
         await example.tick()

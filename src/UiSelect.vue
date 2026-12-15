@@ -176,7 +176,7 @@
             </VListSubheader>
             <VListItem
               v-bind="itemProps"
-              :data-uninterface-key="item.value"
+              :data-ui-option-key="item.value"
               role="option"
               :aria-disabled="item.props.disabled || undefined"
               :aria-label="$slots.option ? item.label : undefined"
@@ -207,7 +207,7 @@
       </VSelect>
       <span
         :id="`${binding.id}-source-status`"
-        :data-uninterface-source-state="status.state"
+        :data-ui-source-state="status.state"
         class="vuetify-sr-only vuetify-select-status"
         role="status"
         :aria-live="status.state === 'error' ? 'off' : undefined"
