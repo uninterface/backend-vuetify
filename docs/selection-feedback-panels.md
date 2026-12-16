@@ -47,6 +47,15 @@ column.
 
 ## Toast and notification targets
 
+Both targets support `feedback.floating.v2`. The viewport follows the active
+managed modal in the application by default. A managed dialog or native
+popover opened inside a delivery delays transfer to a newer modal for the
+whole target. If the host closes first, the target and its open interaction
+return together to the previous modal or page. A covering modal alone does
+not pause expiry. Set `presentation: 'local'` at target creation to keep the
+original overlay destination. In both modes the creating scope owns the
+deliveries and their lifetime.
+
 Toasts use VSnackbar. Rich notifications use VCard with a separate action footer and
 appearing fade. Notification inputs stay outside snackbar swipe and passive-announcement
 behavior. The theme’s on-surface focus treatment outlines the active surface. Core’s
