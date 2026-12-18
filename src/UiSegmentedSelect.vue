@@ -8,7 +8,8 @@
     useUiFieldDescription,
     useUiFieldFailure,
   } from '@uninterface/uninterface/backend'
-  import type { UiChoiceGroupViewProps } from '@uninterface/uninterface/backend'
+  import type { UiThemeColor } from '@uninterface/uninterface'
+  import type { UiSegmentedSelectViewProps } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   import { VBtnToggle } from 'vuetify/components/VBtnToggle'
   import { VBtn } from 'vuetify/components/VBtn'
@@ -16,7 +17,7 @@
   import { VField } from 'vuetify/components/VField'
   import { useFieldPresentation } from './fieldLayout'
   defineOptions({ inheritAttrs: false })
-  const props = defineProps<UiChoiceGroupViewProps>()
+  const props = defineProps<UiSegmentedSelectViewProps>()
   const emit = defineEmits<{ choose: [key: string]; blur: [] }>()
   const root = ref<HTMLElement>()
   const scrollport = ref<HTMLElement>()
@@ -43,6 +44,11 @@
   const selected = computed(
     () => props.options.find((option) => option.selected)?.key,
   )
+  // With a transparent resting overlay, VBtnToggle indicates selection
+  // through its active text color. VField owns validation feedback.
+  function palette(role: UiThemeColor) {
+    return role === 'danger' ? 'error' : role
+  }
   function revealFocusedChoice(element: HTMLElement) {
     const active = element.ownerDocument.activeElement
     if (!active?.matches('[role=radio]') || !element.contains(active)) return
@@ -209,7 +215,6 @@
                 "
                 :disabled="binding.disabled || !available"
                 :direction="orientation"
-                :color="failure ? 'error' : 'primary'"
                 variant="text"
                 class="segmented-buttons"
                 mandatory
@@ -224,6 +229,10 @@
                   :id="`${binding.id}-option-${index}`"
                   :data-ui-option-key="option.key"
                   :value="`choice:${option.key}`"
+                  :color="palette(option.color)"
+                  :style="{
+                    '--segment-hover': `rgb(var(--v-theme-${palette(option.color)}))`,
+                  }"
                   :disabled="binding.disabled || !available || option.disabled"
                   height="auto"
                   min-height="var(--vuetify-segment-min-height)"
@@ -390,9 +399,32 @@
     padding-inline: var(--v-field-padding-start) var(--v-field-padding-end);
     text-indent: 0;
   }
+  /* Keep Vuetify's overlay opacity and active-only text color. */
+  .segmented-buttons :deep(.v-btn:hover > .v-btn__overlay) {
+    background-color: var(--segment-hover);
+  }
   @media (forced-colors: active) {
+    /* Vuetify 4.2.5 uses Highlight for both active and hovered text buttons
+       and removes their focus outline. Give each state a separate cue.
+       https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+    .segmented-buttons :deep(.v-btn[aria-checked='true']::before) {
+      content: '';
+      position: absolute;
+      /* Leave room for descenders in the 1.5rem choice row. */
+      inset: 2px 3px;
+      border: 2px solid Highlight;
+      border-block-width: 1px;
+      border-radius: inherit;
+      pointer-events: none;
+    }
     .segmented-buttons :deep(.v-btn:focus-visible) {
-      outline-offset: -2px;
+      outline: 1px solid CanvasText;
+      outline-offset: -1px;
+    }
+    /* Native disabled opacity also fades the selection marker. */
+    .segmented-buttons :deep(.v-btn:disabled) {
+      opacity: 1;
+      color: GrayText;
     }
   }
   small {
