@@ -118,6 +118,7 @@
         "testing/flow-spacer-gap.spec.ts",
         "testing/segmented-field.spec.ts",
         "testing/number-input.spec.ts",
+        "testing/text-direction.spec.ts",
         "testing/temporal-fields.spec.ts",
         "testing/paginator-footer.spec.ts",
         "testing/command-columns.spec.ts",

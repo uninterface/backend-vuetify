@@ -34,6 +34,12 @@ VTextField, VTextarea, VCheckbox, and VSelect supply native editing surfaces and
 Errors replace help by default. An on switch uses the primary track and thumb treatment, and
 thumb travel follows logical direction.
 
+Standalone text inputs and textareas follow the surrounding direction,
+including a local `dir` override. When a single-line `UiTextInput` shares a
+`UiInputFrame`, the frame applies that direction to the editor, floating
+label and validation message together. Changing the surrounding direction
+while editing preserves the draft, selection and focus.
+
 See [strategy support](strategies.md#field-presentation) for selectable field and label
 treatments, and [native editors and files](reviewed-components.md) for temporal and file
 input behavior.

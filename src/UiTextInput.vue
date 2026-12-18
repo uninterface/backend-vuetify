@@ -31,7 +31,10 @@
   const element = ref<
     InstanceType<typeof VTextField> | InstanceType<typeof VTextarea>
   >()
-  const direction = useNativeDirection(() => element.value?.$el?.parentElement)
+  // The immediate parent is VLocaleProvider, which applies our own direction.
+  const direction = useNativeDirection(
+    () => element.value?.$el?.parentElement?.parentElement,
+  )
   defineExpose({
     focus: () =>
       focusUiTarget(

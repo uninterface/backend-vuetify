@@ -2363,12 +2363,6 @@ body,
 }
 
 /* VNumberInput's action placements around the field-owned text draft. */
-.vuetify-input-frame-host:has([data-ui-number-input]),
-.vuetify-input-frame:has([data-ui-number-input]) {
-  /* Vuetify applies its locale direction to both native wrappers. The split
-     arrangement follows the surrounding field's direction as well. */
-  direction: inherit;
-}
 .vuetify-input-frame:has([data-ui-number-input]) {
   --vuetify-number-action-width: 40px;
   --vuetify-number-label-start: var(--v-field-padding-start);
