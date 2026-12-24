@@ -2761,7 +2761,7 @@ body,
   > .vuetify-layout-item:has(
     > .vuetify-query-badge[data-ui-sort-drop='before']
   )::after {
-  inset-inline-start: -5px;
+  inset-inline-start: calc(-1.5px - var(--ui-sort-drop-gap, 7px) / 2);
 }
 [data-ui-collection-sort-badges]
   > .vuetify-layout-item:has(
