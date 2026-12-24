@@ -1,4 +1,6 @@
 <script setup lang="ts">
+  import TableCheckbox from './TableCheckbox.vue'
+  import TableRowCheck from './TableRowCheck.vue'
   import FilterButton from './TableFilterButton.vue'
   import AddRow from './TableAddRow.vue'
   import { useUiZView } from '@uninterface/uninterface/backend'
@@ -11,7 +13,6 @@
   import { computed, onMounted, onUpdated, watchPostEffect, ref } from 'vue'
   import { VDataTableServer } from 'vuetify/components/VDataTable'
   import { VIcon } from 'vuetify/components/VIcon'
-  import { VCheckboxBtn } from 'vuetify/components/VCheckbox'
 
   import {
     useUiCollectionView,
@@ -23,7 +24,11 @@
   const props = defineProps<UiTableViewProps>()
   const { root, target, sentinel, rowRef, id, failure } =
     useUiCollectionView(props)
-  const sizing = useUiTableSizing(props, root, id, { minimumHeader: true })
+  const sizing = useUiTableSizing(props, root, id, {
+    minimumHeader: true,
+    selectionInHierarchy: true,
+  })
+  const { selectionColumn } = sizing
   const addGeometry = useUiTableAddRow({
     enabled: () => Boolean(props.addRow),
     bounded: () => props.height === 'full',
@@ -37,11 +42,11 @@
       ),
   })
   const addTracks = computed(() => [
-    ...(props.selection === 'none' ? [] : [sizing.selectionWidth.value]),
+    ...(!selectionColumn.value ? [] : [sizing.selectionWidth.value]),
     ...props.columns.map((column) => sizing.width(column.key)),
   ])
   const addKeys = computed(() => [
-    ...(props.selection === 'none' ? [] : ['selection']),
+    ...(!selectionColumn.value ? [] : ['selection']),
     ...props.columns.map((column) => column.key),
   ])
   const native = ref<{ $el: HTMLElement }>()
@@ -57,12 +62,13 @@
       })),
   )
   const headers = computed(() => [
-    ...(props.selection === 'none'
+    ...(!selectionColumn.value
       ? []
       : [
           {
             key: 'selection',
-            title: props.selectPageLabel,
+            title: props.selectionLabel,
+            headerProps: { scope: 'col' },
             sortable: false,
             width: sizing.selectionWidth.value,
           },
@@ -79,6 +85,7 @@
             ? ('center' as const)
             : ('start' as const),
       headerProps: {
+        scope: 'col',
         id: sizing.columnId(column.key),
         style: sizing.cellStyle(column.key),
         'aria-sort': column.primary ? column.sort : undefined,
@@ -163,7 +170,7 @@
         <template #colgroup>
           <colgroup>
             <col
-              v-if="selection !== 'none'"
+              v-if="selectionColumn"
               :style="{ width: `${sizing.selectionWidth.value}px` }"
             />
             <col
@@ -174,15 +181,20 @@
           </colgroup>
         </template>
         <template #header.selection>
-          <VCheckboxBtn
+          <TableCheckbox
             v-if="selection === 'multiple'"
             :aria-label="selectPageLabel"
             :model-value="pageSelected"
             :indeterminate="pageMixed"
             :disabled="!canSelectPage"
-            @update:model-value="selectPage($event === true)"
+            @update:model-value="selectPage($event)"
           />
-          <span v-else>{{ selectPageLabel }}</span>
+          <span
+            v-else
+            class="vuetify-sr-only"
+          >
+            {{ selectionLabel }}
+          </span>
         </template>
         <template
           v-for="(column, index) in columns"
@@ -200,6 +212,17 @@
             ]"
             class="v-data-table-header__content"
           >
+            <TableCheckbox
+              class="vuetify-tree-bulk"
+              @click.stop
+              @keydown.stop
+              v-if="column.hierarchy && selection === 'multiple'"
+              :aria-label="selectPageLabel"
+              :model-value="pageSelected"
+              :indeterminate="pageMixed"
+              :disabled="!canSelectPage"
+              @update:model-value="selectPage($event)"
+            />
             <slot
               name="label"
               :column="column"
@@ -268,7 +291,7 @@
             :aria-label="dataSummary.label"
           >
             <tr>
-              <td v-if="selection !== 'none'" />
+              <td v-if="selectionColumn" />
               <td
                 v-for="(column, index) in columns"
                 v-show="
@@ -315,18 +338,11 @@
           <tr
             v-for="row in rows"
             :key="row.key"
+            data-ui-collection-row
+            :aria-current="row.context.current || undefined"
             :ref="(element) => rowRef(row.key, element)"
           >
-            <td v-if="selection !== 'none'">
-              <VCheckboxBtn
-                :aria-label="row.selectLabel"
-                :model-value="row.context.selected"
-                :disabled="!row.context.selectable"
-                @update:model-value="
-                  row.context.requestSelected($event === true)
-                "
-              />
-            </td>
+            <td v-if="selectionColumn"><TableRowCheck :row="row" /></td>
             <td
               v-for="column in columns"
               :key="column.key"
@@ -339,6 +355,9 @@
               >
                 <slot
                   name="cell"
+                  :selection-row="
+                    column.hierarchy && selection !== 'none' ? row : undefined
+                  "
                   :row="row"
                   :column="column"
                 />
@@ -354,9 +373,7 @@
           </tr>
           <tr v-if="empty">
             <td
-              :colspan="
-                Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
-              "
+              :colspan="Math.max(1, columns.length + (selectionColumn ? 1 : 0))"
             >
               <div data-collection-empty>
                 <slot
@@ -373,9 +390,7 @@
             data-collection-continuation
           >
             <td
-              :colspan="
-                Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
-              "
+              :colspan="Math.max(1, columns.length + (selectionColumn ? 1 : 0))"
             >
               <div
                 v-if="failed && failurePlacement === 'append' && !loading"
@@ -427,9 +442,7 @@
             class="vuetify-table-add-track"
           >
             <td
-              :colspan="
-                Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
-              "
+              :colspan="Math.max(1, columns.length + (selectionColumn ? 1 : 0))"
             >
               <AddRow
                 :tracks="addTracks"

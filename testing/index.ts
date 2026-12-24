@@ -129,7 +129,7 @@ export const uiTestAdapter: UiTestAdapter = {
   checkbox: (control) => control,
   treeCheckbox(row) {
     const control = row.locator(
-      ':scope > .v-list-item__prepend .v-checkbox-btn input[type="checkbox"]',
+      ':scope > .v-list-item__prepend input[type="checkbox"]',
     )
     return { control, target: control }
   },

@@ -7,6 +7,9 @@
     type UiTreeViewSlots,
     type UiTreeViewNode,
   } from '@uninterface/uninterface/backend'
+  import { VRadio } from 'vuetify/components/VRadio'
+  import { VCheckboxBtn } from 'vuetify/components/VCheckbox'
+  import { VListItemAction } from 'vuetify/components/VList'
   import { VTreeview } from 'vuetify/components/VTreeview'
   import { computed } from 'vue'
   import { useControlSize } from './controlSize'
@@ -156,14 +159,14 @@
   >
     <div
       v-if="binding.empty"
-      class="ui-tree-empty"
+      class="vuetify-tree-empty"
     >
       <slot name="empty" />
     </div>
     <div
       v-for="status in feedback"
       :key="status.key ?? ''"
-      class="ui-tree-status"
+      class="vuetify-tree-status"
     >
       <slot
         name="feedback"
@@ -192,24 +195,62 @@
       @update:selected="binding.selection === 'multiple' && select($event)"
       @update:activated="binding.selection === 'single' && select($event)"
     >
+      <template
+        v-if="binding.selection === 'single' || $slots.icon"
+        #prepend="{ item }"
+      >
+        <VListItemAction
+          v-if="binding.selection === 'single'"
+          start
+          @mousedown.prevent
+          @click.stop
+        >
+          <VRadio
+            v-if="binding.singleSelectionIndicator === 'radio'"
+            data-ui-tree-check
+            :density="density"
+            :model-value="item.node.context.selected"
+            :disabled="
+              !item.node.context.selectable ||
+              binding.readonly ||
+              item.node.context.disabled
+            "
+            aria-hidden="true"
+            tabindex="-1"
+            @update:model-value="check(item.node.context.key)"
+          />
+          <VCheckboxBtn
+            v-else
+            :density="density"
+            :model-value="item.node.context.selected"
+            :disabled="
+              !item.node.context.selectable ||
+              binding.readonly ||
+              item.node.context.disabled
+            "
+            aria-hidden="true"
+            tabindex="-1"
+          />
+        </VListItemAction>
+        <span
+          v-if="$slots.icon"
+          aria-hidden="true"
+          class="vuetify-tree-icon"
+        >
+          <slot
+            name="icon"
+            :item="item.node.item"
+            :context="item.node.context"
+          />
+        </span>
+      </template>
       <template #title="{ item }">
         <span
           :data-ui-tree-key="item.node.context.key"
-          class="ui-tree-content"
+          class="vuetify-tree-content"
         >
           <span
-            v-if="$slots.icon"
-            aria-hidden="true"
-            class="ui-tree-icon"
-          >
-            <slot
-              name="icon"
-              :item="item.node.item"
-              :context="item.node.context"
-            />
-          </span>
-          <span
-            class="ui-tree-label"
+            class="vuetify-tree-label"
             @click="activateBranchLabel($event, item.node.context)"
           >
             <slot
@@ -224,18 +265,38 @@
             name="loading"
             :id="statusId(item.node.context.key)"
           />
-          <span
-            v-if="$slots.end"
-            :id="uid + '-end-' + encodeURIComponent(item.node.context.key)"
-            class="ui-tree-end"
-          >
-            <slot
-              name="end"
-              :item="item.node.item"
-              :context="item.node.context"
-            />
-          </span>
         </span>
+      </template>
+      <template
+        v-if="$slots.description"
+        #subtitle="{ item }"
+      >
+        <slot
+          name="description"
+          :item="item.node.item"
+          :context="item.node.context"
+        />
+      </template>
+      <template
+        v-if="$slots.end || $slots.actions"
+        #append="{ item }"
+      >
+        <span
+          v-if="$slots.end"
+          :id="uid + '-end-' + encodeURIComponent(item.node.context.key)"
+          class="vuetify-tree-end"
+        >
+          <slot
+            name="end"
+            :item="item.node.item"
+            :context="item.node.context"
+          />
+        </span>
+        <slot
+          name="actions"
+          :item="item.node.item"
+          :context="item.node.context"
+        />
       </template>
     </VTreeview>
   </div>
