@@ -16,6 +16,7 @@
 </script>
 <template>
   <div
+    data-ui-move-node
     class="vuetify-tree-cell"
     :style="{ '--vuetify-tree-level': depth - 1 }"
     :aria-current="current || undefined"
