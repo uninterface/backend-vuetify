@@ -34,6 +34,9 @@
     nativeInteraction: (event) =>
       !event || ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key),
   })
+  // Internal composite controls bind context handlers directly to their
+  // existing keyboard targets without changing the host's semantics.
+  defineExpose({ hostBindings })
 </script>
 <template>
   <div

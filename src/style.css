@@ -3437,3 +3437,55 @@ body,
   overflow: hidden;
   clip-path: inset(50%);
 }
+
+.vuetify-tabs-with-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vuetify-tab-commands {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.vuetify-tab-picker.v-field__input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  appearance: none;
+  cursor: pointer;
+  text-overflow: ellipsis;
+  padding-inline-end: calc(1.5rem + var(--v-field-padding-end));
+}
+/* The native select must also receive presses over VField's arrow. */
+.vuetify-tab-field .v-field__field {
+  grid-column-end: append-inner-end;
+}
+.vuetify-tab-field .v-field__append-inner {
+  pointer-events: none;
+}
+
+.vuetify-tabs .v-tab[data-closable] {
+  padding-inline-end: 2.75rem;
+}
+.vuetify-tabs:has(> .vuetify-tab-buttons) {
+  position: relative;
+}
+.vuetify-tab-buttons {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.vuetify-tab-buttons > div {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+.vuetify-tab-buttons > div > button {
+  pointer-events: auto;
+  margin-inline-end: 0.25rem;
+}
