@@ -30,6 +30,7 @@
   } = useUiMenuView(() => props.binding, emit, {
     // VList owns movement within a list; core's helper supplements branch,
     // typeahead and host dismissal behavior across lazily mounted popups.
+    recordMenuExclude: '.v-selection-control,.v-treeview-item__toggle',
     contextTriggerClass: uiFocusPresentation.class,
     nativeInteraction: (event) =>
       !event || ['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key),

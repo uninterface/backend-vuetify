@@ -349,6 +349,7 @@
               :style="sizing.cellStyle(column.key)"
             >
               <div
+                :data-ui-menu-field="column.menuField"
                 :ref="sizing.contentRef(column.key, row.key)"
                 class="vuetify-table-cell-content"
                 :style="sizing.contentStyle(column.key)"
