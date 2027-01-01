@@ -3255,7 +3255,6 @@ body,
 }
 .vuetify-tree .vuetify-tree-end {
   flex: none;
-  margin-inline-start: auto;
   text-align: end;
   white-space: nowrap;
 }

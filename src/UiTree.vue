@@ -284,7 +284,7 @@
         <span
           v-if="$slots.end"
           :id="uid + '-end-' + encodeURIComponent(item.node.context.key)"
-          class="vuetify-tree-end"
+          class="vuetify-tree-end ms-2"
         >
           <slot
             name="end"
